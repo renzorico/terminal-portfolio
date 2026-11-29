@@ -1,0 +1,33 @@
+{
+  "slug": "legalize-co",
+  "title": "legalize-co",
+  "tier": "standard",
+  "category": "data-engineering",
+  "order": 2,
+  "summary": "ETL pipeline that turns Colombian legislation into versioned Markdown in git: every law a file, every reform a commit.",
+  "role": "Sole builder — ETL pipeline, schema design, open-source corpus",
+  "problem": "Colombian legislation is hard to query, version, and build on as data, even though the legal corpus is public and structurally important for civic tooling.",
+  "data": "SUIN-Juriscol legislation records · laws, decrees, resolutions, and legislative acts · 1887 to present",
+  "approach": "Built a pipeline that fetches Colombian legislation from SUIN-Juriscol and stores each law as versioned Markdown in git, turning legal text into a browsable, structured, legislation-as-code repository.",
+  "challenge": "Source-system constraints made corpus discovery and retrieval messy: the SOAP search endpoint returns invalid XML, and the source TLS chain is broken locally, so the pipeline had to work around unreliable infrastructure.",
+  "result": "A growing open-source corpus of Colombian legislation in Markdown, versioned in git, with 71,500 laws committed in the current repository state.",
+  "metrics": [
+    {
+      "label": "laws committed",
+      "value": "71,500",
+      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+    }
+  ],
+  "stack": [
+    "python",
+    "data-pipelines",
+    "web-scraping",
+    "gcp"
+  ],
+  "links": {
+    "repo": "https://github.com/renzorico/legalize-co"
+  },
+  "status": "maintained",
+  "updatedAt": "2026-04-23",
+  "source": "manual"
+}

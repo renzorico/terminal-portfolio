@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import AnimateIn from "./animate-in";
 import SkillsTable from "./skills-table";
+import type { Project } from "@/lib/project-schema";
 
 /* ----------------------------------------------------------------
    Data — Exhibits (case-study format)
@@ -21,167 +22,34 @@ interface Exhibit {
   accentDim: string;
   accentSubtle: string;
   url?: string;
-  repo: string;
-  flagship?: boolean;
-  role?: string;
+  repo?: string;
+  flagship: boolean;
+  role: string;
 }
 
-const EXHIBITS: Exhibit[] = [
-  /* ── Flagships (shown on homepage) ─────────────────────────── */
-  {
-    id: "EX-01",
-    title: "ds-radar",
-    flagship: true,
-    role: "Sole builder — agent architecture, LLM scoring, pipeline CLI",
-    problem:
-      "Job searching for data roles is repetitive and noisy. Good opportunities are scattered across sources, and evaluating each listing manually does not scale.",
-    input:
-      "CSV job feeds · structured candidate profile · tracker state · evaluation history",
-    approach:
-      "Built an automated job scanning, evaluation, and tracking pipeline. New feeds are ingested, listings are evaluated against a structured profile, decisions are written into canonical tracker files, and eval markdowns stay linked to the operational state.",
-    challenge:
-      "Keeping the pipeline reliable as it evolved. I tightened the system around a single source of truth — tracker.tsv, scan-history.tsv, and eval artifacts — so repairs, history, and downstream tooling all point to the same canonical state.",
-    result:
-      "A reproducible workflow for ingesting job feeds, scoring relevance, tracking decisions, and generating linked evaluation artifacts for DS and analytics job searches.",
-    tags: ["python", "llms", "ai-agents", "data-pipelines"],
-    accent: "var(--cyan-primary)",
-    accentDim: "var(--cyan-dim)",
-    accentSubtle: "var(--cyan-subtle)",
-    repo: "https://github.com/renzorico/ds-radar",
-  },
-  {
-    id: "EX-02",
-    title: "no-botes-tu-voto",
-    flagship: true,
-    role: "Sole builder — data curation, LLM classification, Next.js frontend",
-    problem:
-      "Presidential campaigns produce long, ambiguous political messaging, but voters need a clearer way to compare candidates on concrete issues.",
-    input:
-      "Documented candidate positions · 25 quiz questions · 7 key themes · 6 presidential candidates",
-    approach:
-      "Built an independent voter-alignment tool for the Colombian 2026 election. Users answer 25 questions, and their responses are compared against documented candidate positions with transparent sourcing and methodology.",
-    challenge:
-      "Political positions are often vague or incomplete. The product had to stay useful without pretending every candidate had a clean, fully structured stance on every issue.",
-    result:
-      "A live public quiz experience for Colombia 2026 that helps users compare six candidates across seven key topics using documented sources and a transparent methodology.",
-    tags: ["llms", "next.js", "typescript", "prompt-engineering"],
-    accent: "var(--green-primary)",
-    accentDim: "var(--green-dim)",
-    accentSubtle: "var(--green-subtle)",
-    url: "https://nobotestuvoto.vercel.app/",
-    repo: "https://github.com/renzorico/colombia-matcher",
-  },
-  {
-    id: "EX-03",
-    title: "the-london-bible",
-    flagship: true,
-    role: "Sole builder — data pipeline, geospatial normalization, map UI",
-    problem:
-      "London is experienced as layers — transport, density, amenities, schools, hospitals, housing, and geography — but those layers are rarely explored together in one place.",
-    input:
-      "London borough and ward geometry · MSOA density data · Tube lines · bikes · POIs · schools · hospitals and other civic overlays",
-    approach:
-      "Built a self-contained London atlas: a static web app that combines multiple civic and spatial layers into a single editorial mapping experience with switches for views, metrics, overlays, and location-based exploration.",
-    challenge:
-      "The hard part was not just gathering datasets, but turning them into a coherent and legible map product with consistent overlays and a browsing experience that invites comparison rather than overwhelming the user.",
-    result:
-      "A deployed interactive London atlas that lets users explore density, transport, amenities, and civic infrastructure through one layered map interface.",
-    tags: ["python", "maplibre", "geojson", "next.js"],
-    accent: "var(--amber-primary)",
-    accentDim: "var(--amber-dim)",
-    accentSubtle: "var(--amber-subtle)",
-    url: "https://the-london-bible.netlify.app/",
-    repo: "https://github.com/renzorico/the-london-bible",
-  },
-  /* ── Lab (secondary, compact section) ──────────────────────── */
-  {
-    id: "EX-04",
-    title: "un-speeches",
-    flagship: false,
-    role: "Sole builder — corpus pipeline, NLP, Streamlit dashboard",
-    problem:
-      "UN General Assembly speeches contain decades of geopolitical signal, but they are difficult to explore systematically without a purpose-built analysis workflow.",
-    input:
-      "8,000+ UN General Debate speeches · multi-decade text corpus · country and year metadata",
-    approach:
-      "Built an NLP exploration project around the UN speech corpus, combining text preprocessing, thematic analysis, and an interactive app layer to make long-run diplomatic language easier to inspect.",
-    challenge:
-      "Diplomatic language is repetitive, formal, and full of domain-specific phrasing, so generic off-the-shelf text analysis produces shallow results unless the preprocessing and framing are adapted to the corpus.",
-    result:
-      "An interactive UN speeches analysis project that turns a large diplomatic text archive into something searchable, inspectable, and analytically usable.",
-    tags: ["python", "nlp", "tensorflow", "streamlit"],
-    accent: "var(--purple-primary)",
-    accentDim: "var(--purple-dim)",
-    accentSubtle: "var(--purple-subtle)",
-    url: "https://speeches-at-un.streamlit.app/",
-    repo: "https://github.com/renzorico/un-speeches",
-  },
-  {
-    id: "EX-05",
-    title: "legalize-co",
-    flagship: false,
-    role: "Sole builder — ETL pipeline, schema design, open-source corpus",
-    problem:
-      "Colombian legislation is hard to query, version, and build on as data, even though the legal corpus is public and structurally important for civic tooling.",
-    input:
-      "SUIN-Juriscol legislation records · laws, decrees, resolutions, and legislative acts · 1887 to present",
-    approach:
-      "Built a pipeline that fetches Colombian legislation from SUIN-Juriscol and stores each law as versioned Markdown in git, turning legal text into a browsable, structured, legislation-as-code repository.",
-    challenge:
-      "Source-system constraints made corpus discovery and retrieval messy: the SOAP search endpoint returns invalid XML, and the source TLS chain is broken locally, so the pipeline had to work around unreliable infrastructure.",
-    result:
-      "A growing open-source corpus of Colombian legislation in Markdown, versioned in git, with 71,500 laws committed in the current repository state.",
-    tags: ["python", "data-pipelines", "web-scraping", "gcp"],
-    accent: "var(--cyan-primary)",
-    accentDim: "var(--cyan-dim)",
-    accentSubtle: "var(--cyan-subtle)",
-    repo: "https://github.com/renzorico/legalize-co",
-  },
-  {
-    id: "EX-06",
-    title: "wimbledon-predictor",
-    flagship: false,
-    role: "Sole builder — feature engineering, ML pipeline, Monte Carlo simulation, Streamlit dashboard",
-    problem:
-      "Predicting tennis match outcomes requires combining player form, surface affinity, head-to-head history, and momentum — and the only honest test is tracking predictions live, match by match, as a real tournament plays out.",
-    input:
-      "74,848 ATP matches (2000-2026) · surface-weighted Elo ratings · rolling serve/return stats · head-to-head records · momentum indicators",
-    approach:
-      "Built a full prediction pipeline updated daily during Wimbledon 2026: 41 delta features from historical ATP data, XGBoost trained with TimeSeriesSplit, and a daily snapshot system that locks in pre-match predictions and scores them once results are known.",
-    challenge:
-      "Closing the loop between prediction and outcome. Every prediction is committed before the match starts, stored as a dated snapshot, and scored afterwards — so the live accuracy figure is real and auditable, not cherry-picked.",
-    result:
-      "A live-scoring prediction system tracking 55% accuracy across 53 resolved predictions on 2026 Wimbledon matches, with a Streamlit dashboard for player profiles, bracket simulation, and a running record of every prediction made during the tournament.",
-    tags: ["python", "scikit-learn", "xgboost", "streamlit"],
-    accent: "var(--green-primary)",
-    accentDim: "var(--green-dim)",
-    accentSubtle: "var(--green-subtle)",
-    url: "https://wimbledon2026.streamlit.app/",
-    repo: "https://github.com/renzorico/wimbledon-predictor",
-  },
-  {
-    id: "EX-07",
-    title: "bjj-universe",
-    flagship: false,
-    role: "Sole builder — data processing, graph architecture, deployment",
-    problem:
-      "Brazilian Jiu-Jitsu competition data contains rich relationship structure — athletes, matches, eras, and rivalries — but it is rarely presented as a network people can explore.",
-    input:
-      "ADCC historical match data · processed graph-ready datasets · athlete and match relationships",
-    approach:
-      "Built a graph-first exploration platform for grappling competition networks. Athletes become nodes, matches become directed winner-to-loser edges, and the interface is designed as a living atlas for rivalries, bridges, and clusters.",
-    challenge:
-      "The product needed a clean foundation before chasing visual spectacle, so the work focused on strict typing, reproducible data processing, graph-ready structures, and a UI that could grow into a serious analytics tool.",
-    result:
-      "A deployed interactive BJJ graph experience backed by processed ADCC data, with a production-grade frontend foundation and a clear path toward deeper competition analytics.",
-    tags: ["typescript", "javascript", "d3.js", "rest-apis"],
-    accent: "var(--purple-primary)",
-    accentDim: "var(--purple-dim)",
-    accentSubtle: "var(--purple-subtle)",
-    url: "https://renzorico.github.io/bjj-universe/",
-    repo: "https://github.com/renzorico/bjj-universe",
-  },
-];
+const ACCENTS = ["cyan", "green", "amber", "purple"] as const;
+
+/** Adapts a content entry to the current terminal UI. Removed in the redesign pass. */
+function toExhibit(project: Project, index: number): Exhibit {
+  const accent = ACCENTS[index % ACCENTS.length];
+  return {
+    id: `EX-${String(index + 1).padStart(2, "0")}`,
+    title: project.title,
+    problem: project.problem,
+    input: project.data,
+    approach: project.approach,
+    challenge: project.challenge,
+    result: project.result,
+    tags: project.stack,
+    accent: `var(--${accent}-primary)`,
+    accentDim: `var(--${accent}-dim)`,
+    accentSubtle: `var(--${accent}-subtle)`,
+    url: project.links.live,
+    repo: project.links.repo,
+    flagship: project.tier === "featured",
+    role: project.role,
+  };
+}
 /* ----------------------------------------------------------------
    Tag colors
    ---------------------------------------------------------------- */
@@ -877,7 +745,7 @@ function NetworkChart() {
   return <canvas ref={canvasRef} style={{ width: "100%", height: 120, borderRadius: "var(--radius-sm)" }} />;
 }
 
-// Order matches EXHIBITS: ds-radar, no-botes-tu-voto, the-london-bible, un-speeches, legalize-co, bjj-universe
+// Charts are assigned to featured projects by position.
 const EXHIBIT_CHARTS = [RadarChart, VoteChart, MapChart, SpeechesChart, PipelineChart, NetworkChart];
 
 /* ----------------------------------------------------------------
@@ -1011,14 +879,16 @@ function ExhibitBlock({
               live ↗
             </a>
           )}
-          <a
-            href={exhibit.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: "var(--fg-2)", textDecoration: "none" }}
-          >
-            source ↗
-          </a>
+          {exhibit.repo && (
+            <a
+              href={exhibit.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--fg-2)", textDecoration: "none" }}
+            >
+              source ↗
+            </a>
+          )}
         </div>
       </div>
 
@@ -1137,8 +1007,8 @@ function ExhibitBlock({
    Exhibits — three flagship case studies
    ---------------------------------------------------------------- */
 
-export function Exhibits() {
-  const flagships = EXHIBITS.filter((e) => e.flagship);
+export function Exhibits({ projects }: { projects: Project[] }) {
+  const flagships = projects.map(toExhibit).filter((e) => e.flagship);
 
   return (
     <div>
@@ -1208,16 +1078,21 @@ function LabRow({ exhibit }: { exhibit: Exhibit }) {
             live ↗
           </a>
         )}
-        <a href={exhibit.repo} target="_blank" rel="noopener noreferrer" style={{ color: "var(--fg-3)", textDecoration: "none" }}>
-          source ↗
-        </a>
+        {exhibit.repo && (
+          <a href={exhibit.repo} target="_blank" rel="noopener noreferrer" style={{ color: "var(--fg-3)", textDecoration: "none" }}>
+            source ↗
+          </a>
+        )}
       </div>
     </div>
   );
 }
 
-export function Lab() {
-  const labProjects = EXHIBITS.filter((e) => !e.flagship);
+export function Lab({ projects }: { projects: Project[] }) {
+  const labProjects = projects
+    .filter((project) => project.tier !== "archive")
+    .map(toExhibit)
+    .filter((e) => !e.flagship);
 
   return (
     <div>

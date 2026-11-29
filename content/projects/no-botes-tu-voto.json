@@ -1,0 +1,39 @@
+{
+  "slug": "no-botes-tu-voto",
+  "title": "No botes tu voto",
+  "tier": "featured",
+  "category": "product",
+  "order": 2,
+  "summary": "Live voter-alignment quiz for Colombia 2026: 25 questions matched against six candidates' documented, sourced positions.",
+  "role": "Sole builder — data curation, LLM classification, Next.js frontend",
+  "problem": "Presidential campaigns produce long, ambiguous political messaging, but voters need a clearer way to compare candidates on concrete issues.",
+  "data": "Documented candidate positions · 25 quiz questions · 7 key themes · 6 presidential candidates",
+  "approach": "Built an independent voter-alignment tool for the Colombian 2026 election. Users answer 25 questions, and their responses are compared against documented candidate positions with transparent sourcing and methodology.",
+  "challenge": "Political positions are often vague or incomplete. The product had to stay useful without pretending every candidate had a clean, fully structured stance on every issue.",
+  "result": "A live public quiz experience for Colombia 2026 that helps users compare six candidates across seven key topics using documented sources and a transparent methodology.",
+  "metrics": [
+    {
+      "label": "candidates compared",
+      "value": "6",
+      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+    },
+    {
+      "label": "quiz questions",
+      "value": "25",
+      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+    }
+  ],
+  "stack": [
+    "llms",
+    "next.js",
+    "typescript",
+    "prompt-engineering"
+  ],
+  "links": {
+    "live": "https://nobotestuvoto.vercel.app/",
+    "repo": "https://github.com/renzorico/colombia-matcher"
+  },
+  "status": "live",
+  "updatedAt": "2026-10-02",
+  "source": "manual"
+}

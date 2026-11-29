@@ -1,0 +1,39 @@
+{
+  "slug": "wimbledon-predictor",
+  "title": "Wimbledon predictor",
+  "tier": "standard",
+  "category": "ml",
+  "order": 3,
+  "summary": "XGBoost and Monte Carlo model for Wimbledon 2026, with every prediction locked before the match and scored after.",
+  "role": "Sole builder — feature engineering, ML pipeline, Monte Carlo simulation, Streamlit dashboard",
+  "problem": "Predicting tennis match outcomes requires combining player form, surface affinity, head-to-head history, and momentum — and the only honest test is tracking predictions live, match by match, as a real tournament plays out.",
+  "data": "74,848 ATP matches (2000-2026) · surface-weighted Elo ratings · rolling serve/return stats · head-to-head records · momentum indicators",
+  "approach": "Built a full prediction pipeline updated daily during Wimbledon 2026: 41 delta features from historical ATP data, XGBoost trained with TimeSeriesSplit, and a daily snapshot system that locks in pre-match predictions and scores them once results are known.",
+  "challenge": "Closing the loop between prediction and outcome. Every prediction is committed before the match starts, stored as a dated snapshot, and scored afterwards — so the live accuracy figure is real and auditable, not cherry-picked.",
+  "result": "A live-scoring prediction system tracking 55% accuracy across 53 resolved predictions on 2026 Wimbledon matches, with a Streamlit dashboard for player profiles, bracket simulation, and a running record of every prediction made during the tournament.",
+  "metrics": [
+    {
+      "label": "live accuracy",
+      "value": "55% (53 resolved)",
+      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+    },
+    {
+      "label": "training matches",
+      "value": "74,848",
+      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+    }
+  ],
+  "stack": [
+    "python",
+    "scikit-learn",
+    "xgboost",
+    "streamlit"
+  ],
+  "links": {
+    "live": "https://wimbledon2026.streamlit.app/",
+    "repo": "https://github.com/renzorico/wimbledon-predictor"
+  },
+  "status": "archived",
+  "updatedAt": "2026-07-15",
+  "source": "manual"
+}

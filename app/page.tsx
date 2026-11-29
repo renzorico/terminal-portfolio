@@ -3,6 +3,7 @@ import Hero from "./components/hero";
 import RecruiterBrief from "./components/recruiter-brief";
 import Capabilities from "./components/capabilities";
 import { Exhibits, Lab, About, Contact } from "./components/sections";
+import { getProjects } from "@/lib/content";
 
 const sectionStyle: React.CSSProperties = {
   maxWidth: 1100,
@@ -15,6 +16,8 @@ const dividerStyle: React.CSSProperties = {
 };
 
 export default function Home() {
+  const projects = getProjects();
+
   return (
     <>
       <div className="scanlines" />
@@ -46,10 +49,10 @@ export default function Home() {
           </div>
         </section>
         <section id="exhibits" style={{ ...sectionStyle, ...dividerStyle }}>
-          <Exhibits />
+          <Exhibits projects={projects} />
         </section>
         <section id="lab" style={{ ...sectionStyle, ...dividerStyle }}>
-          <Lab />
+          <Lab projects={projects} />
         </section>
         <section id="contact" style={{ ...sectionStyle, ...dividerStyle }}>
           <Contact />
