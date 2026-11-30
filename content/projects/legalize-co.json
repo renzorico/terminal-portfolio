@@ -5,7 +5,7 @@
   "category": "data-engineering",
   "order": 2,
   "summary": "ETL pipeline that turns Colombian legislation into versioned Markdown in git: every law a file, every reform a commit.",
-  "role": "Sole builder — ETL pipeline, schema design, open-source corpus",
+  "role": "ETL pipeline, schema design, open-source corpus",
   "problem": "Colombian legislation is hard to query, version, and build on as data, even though the legal corpus is public and structurally important for civic tooling.",
   "data": "SUIN-Juriscol, the Colombian Ministry of Justice's legislation system · laws, decrees and legislative acts · 1864 to present",
   "approach": "Built a pipeline that fetches Colombian legislation from SUIN-Juriscol and stores each law as versioned Markdown in git, turning legal text into a browsable, structured, legislation-as-code repository.",
@@ -18,6 +18,86 @@
       "source": "legalize-co README"
     }
   ],
+  "chart": {
+    "kind": "columns",
+    "title": "Colombian laws in the corpus, by decade of issue",
+    "unit": "laws",
+    "source": "legalize-co repo, file names on 30 Nov 2026",
+    "note": "The 2020s have only 4 files so far, and one file is dated 2030 (a source error): both left out.",
+    "highlight": [
+      "1990s"
+    ],
+    "points": [
+      {
+        "label": "1860s",
+        "value": 161
+      },
+      {
+        "label": "1870s",
+        "value": 1307
+      },
+      {
+        "label": "1880s",
+        "value": 1372
+      },
+      {
+        "label": "1890s",
+        "value": 1108
+      },
+      {
+        "label": "1900s",
+        "value": 2754
+      },
+      {
+        "label": "1910s",
+        "value": 4075
+      },
+      {
+        "label": "1920s",
+        "value": 4488
+      },
+      {
+        "label": "1930s",
+        "value": 6455
+      },
+      {
+        "label": "1940s",
+        "value": 7747
+      },
+      {
+        "label": "1950s",
+        "value": 6585
+      },
+      {
+        "label": "1960s",
+        "value": 4783
+      },
+      {
+        "label": "1970s",
+        "value": 4744
+      },
+      {
+        "label": "1980s",
+        "value": 6886
+      },
+      {
+        "label": "1990s",
+        "value": 8746
+      },
+      {
+        "label": "2000s",
+        "value": 7180
+      },
+      {
+        "label": "2010s",
+        "value": 3162
+      }
+    ]
+  },
+  "drawing": {
+    "pen": "indigo",
+    "motif": "commit-graph"
+  },
   "stack": [
     "python",
     "data-pipelines",

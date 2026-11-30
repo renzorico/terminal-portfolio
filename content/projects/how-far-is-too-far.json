@@ -3,9 +3,9 @@
   "title": "How Far Is Too Far?",
   "tier": "featured",
   "category": "analysis",
-  "order": 3,
+  "order": 4,
   "summary": "How Democracies Die, country by country: a time-lapse world map of ruling parties hostile to democratic rules, 1970 to 2025.",
-  "role": "Sole builder: data pipeline, validation, interactive map",
+  "role": "Data pipeline, validation, interactive map",
   "problem": "Democratic backsliding is usually told one country at a time. Expert survey data can show it across the world and across decades, but it is spread over many sources.",
   "data": "V-Dem v16 · V-Party v2 · CShapes 2.0 · ParlGov cabinets · Party Facts ID links · CHES and Global Party Survey expert ratings",
   "approach": "A Python pipeline joins party, cabinet and border data year by year, then a validation step checks the joins before the site reads the output. The site adds three country stories (Hungary, Venezuela, Poland) and an explorer with polarization and left-right layers.",
@@ -23,6 +23,246 @@
       "source": "how-far-is-too-far README"
     }
   ],
+  "chart": {
+    "kind": "line",
+    "title": "Share of countries that are democracies, electoral or liberal, 1970 to 2025",
+    "unit": "%",
+    "source": "How Far Is Too Far? site data, V-Dem Regimes of the World",
+    "highlight": [
+      "2003",
+      "2025"
+    ],
+    "points": [
+      {
+        "label": "1970",
+        "value": 23.1
+      },
+      {
+        "label": "1971",
+        "value": 22.2
+      },
+      {
+        "label": "1972",
+        "value": 21.5
+      },
+      {
+        "label": "1973",
+        "value": 22.2
+      },
+      {
+        "label": "1974",
+        "value": 22.8
+      },
+      {
+        "label": "1975",
+        "value": 22.8
+      },
+      {
+        "label": "1976",
+        "value": 23.6
+      },
+      {
+        "label": "1977",
+        "value": 22.9
+      },
+      {
+        "label": "1978",
+        "value": 24.2
+      },
+      {
+        "label": "1979",
+        "value": 24.8
+      },
+      {
+        "label": "1980",
+        "value": 25.5
+      },
+      {
+        "label": "1981",
+        "value": 25.5
+      },
+      {
+        "label": "1982",
+        "value": 26.1
+      },
+      {
+        "label": "1983",
+        "value": 25.5
+      },
+      {
+        "label": "1984",
+        "value": 26.8
+      },
+      {
+        "label": "1985",
+        "value": 27.4
+      },
+      {
+        "label": "1986",
+        "value": 28.0
+      },
+      {
+        "label": "1987",
+        "value": 28.0
+      },
+      {
+        "label": "1988",
+        "value": 29.9
+      },
+      {
+        "label": "1989",
+        "value": 29.7
+      },
+      {
+        "label": "1990",
+        "value": 36.3
+      },
+      {
+        "label": "1991",
+        "value": 37.6
+      },
+      {
+        "label": "1992",
+        "value": 39.1
+      },
+      {
+        "label": "1993",
+        "value": 41.7
+      },
+      {
+        "label": "1994",
+        "value": 44.0
+      },
+      {
+        "label": "1995",
+        "value": 45.1
+      },
+      {
+        "label": "1996",
+        "value": 46.3
+      },
+      {
+        "label": "1997",
+        "value": 46.9
+      },
+      {
+        "label": "1998",
+        "value": 47.7
+      },
+      {
+        "label": "1999",
+        "value": 48.0
+      },
+      {
+        "label": "2000",
+        "value": 47.5
+      },
+      {
+        "label": "2001",
+        "value": 48.6
+      },
+      {
+        "label": "2002",
+        "value": 49.7
+      },
+      {
+        "label": "2003",
+        "value": 53.7
+      },
+      {
+        "label": "2004",
+        "value": 53.7
+      },
+      {
+        "label": "2005",
+        "value": 53.1
+      },
+      {
+        "label": "2006",
+        "value": 52.5
+      },
+      {
+        "label": "2007",
+        "value": 51.1
+      },
+      {
+        "label": "2008",
+        "value": 51.1
+      },
+      {
+        "label": "2009",
+        "value": 51.1
+      },
+      {
+        "label": "2010",
+        "value": 52.2
+      },
+      {
+        "label": "2011",
+        "value": 52.0
+      },
+      {
+        "label": "2012",
+        "value": 52.5
+      },
+      {
+        "label": "2013",
+        "value": 51.4
+      },
+      {
+        "label": "2014",
+        "value": 51.4
+      },
+      {
+        "label": "2015",
+        "value": 52.5
+      },
+      {
+        "label": "2016",
+        "value": 53.1
+      },
+      {
+        "label": "2017",
+        "value": 52.0
+      },
+      {
+        "label": "2018",
+        "value": 52.5
+      },
+      {
+        "label": "2019",
+        "value": 52.0
+      },
+      {
+        "label": "2020",
+        "value": 51.4
+      },
+      {
+        "label": "2021",
+        "value": 51.4
+      },
+      {
+        "label": "2022",
+        "value": 50.8
+      },
+      {
+        "label": "2023",
+        "value": 50.3
+      },
+      {
+        "label": "2024",
+        "value": 48.0
+      },
+      {
+        "label": "2025",
+        "value": 48.6
+      }
+    ]
+  },
+  "drawing": {
+    "pen": "teal",
+    "motif": "dot-map"
+  },
   "stack": [
     "python",
     "geospatial-data",

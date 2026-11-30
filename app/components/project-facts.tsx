@@ -2,10 +2,6 @@ import { DISCIPLINES, STATUS_LABELS, formatDate, type Sheet } from "@/lib/sheets
 
 import { SheetNumberCell, TitleBlock, TitleCell, TitlePair, TitleValue } from "./title-block";
 
-function hostLabel(url: string): string {
-  return new URL(url).hostname.replace(/^www\./, "");
-}
-
 /** Measurements with their sources, as a schedule. Renders nothing without metrics. */
 function MeasurementSchedule({ sheet }: { sheet: Sheet }) {
   const { metrics } = sheet.project;
@@ -36,18 +32,12 @@ export default function ProjectFacts({ sheet }: { sheet: Sheet }) {
 
   return (
     <TitleBlock label={`${project.title} details`}>
+      {/* One way in: the live tool when there is one, the code only for projects without a UI. */}
       <TitleCell label="Open">
         <span className="title-block__links">
-          {live && (
-            <a href={live} target="_blank" rel="noopener noreferrer">
-              Live: {hostLabel(live)}
-            </a>
-          )}
-          {repo && (
-            <a href={repo} target="_blank" rel="noopener noreferrer">
-              Source code
-            </a>
-          )}
+          <a href={live ?? repo} target="_blank" rel="noopener noreferrer">
+            {live ? "Open the live site" : "Read the code"}
+          </a>
         </span>
       </TitleCell>
       <MeasurementSchedule sheet={sheet} />

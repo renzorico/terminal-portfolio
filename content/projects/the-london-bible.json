@@ -5,7 +5,7 @@
   "category": "analysis",
   "order": 1,
   "summary": "Interactive atlas that layers density, transport, amenities and civic infrastructure across London in one map.",
-  "role": "Sole builder — data pipeline, geospatial normalization, map UI",
+  "role": "Data pipeline, geospatial normalization, map UI",
   "problem": "London is experienced as layers — transport, density, amenities, schools, hospitals, housing, and geography — but those layers are rarely explored together in one place.",
   "data": "London borough and ward geometry · MSOA density data · Tube lines · bikes · POIs · schools · hospitals and other civic overlays",
   "approach": "Built a self-contained London atlas: a static web app that combines multiple civic and spatial layers into a single editorial mapping experience with switches for views, metrics, overlays, and location-based exploration.",

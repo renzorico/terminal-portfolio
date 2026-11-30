@@ -3,9 +3,9 @@
   "title": "UN speeches",
   "tier": "featured",
   "category": "ml",
-  "order": 6,
+  "order": 7,
   "summary": "NLP exploration of 8,000+ UN General Debate speeches with topic classification and an interactive Streamlit app.",
-  "role": "Sole builder — corpus pipeline, NLP, Streamlit dashboard",
+  "role": "Corpus pipeline, NLP, Streamlit dashboard",
   "problem": "UN General Assembly speeches contain decades of geopolitical signal, but they are difficult to explore systematically without a purpose-built analysis workflow.",
   "data": "8,000+ UN General Debate speeches · multi-decade text corpus · country and year metadata",
   "approach": "Built an NLP exploration project around the UN speech corpus, combining text preprocessing, thematic analysis, and an interactive app layer to make long-run diplomatic language easier to inspect.",
@@ -18,6 +18,10 @@
       "source": "speeches-at-UN repo description"
     }
   ],
+  "drawing": {
+    "pen": "blue",
+    "motif": "corpus"
+  },
   "stack": [
     "python",
     "nlp",

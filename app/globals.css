@@ -321,17 +321,255 @@ html {
   font-variation-settings: "wdth" 88;
 }
 
-.cover__positioning {
-  max-width: 36ch;
+.cover__intro {
+  max-width: 52ch;
   margin-top: var(--space-5);
-  font-size: clamp(19px, 1.7vw, 23px);
-  line-height: 1.4;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
+.cover__intro p + p {
+  margin-top: var(--space-3);
+}
+
 .cover__index {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   max-width: 860px;
+}
+
+/* ---------- Path drawing: architecture to data (cover) ---------- */
+
+.path {
+  --pen: #1b5fa6;
+  margin-top: var(--space-6);
+  max-width: 1040px;
+}
+
+.path__drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.path__ghost line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.22;
+  vector-effect: non-scaling-stroke;
+}
+
+.path__axes line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.path__trend {
+  stroke: var(--pen);
+  stroke-width: 2.5;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Still frame = the last stage; the animation starts from the house. */
+.path__dot {
+  fill: var(--pen);
+  transform: translate(var(--x3), var(--y3));
+}
+
+/* Scrubbing: a fresh, paused copy of each animation (new name, so it restarts at time 0)
+   sits at the slider's point in its timeline through a negative delay. */
+.path--scrub .path__dot {
+  animation: path-morph-scrub 6.4s var(--ease-out) both paused;
+  animation-delay: calc(var(--scrub) * -6.39s);
+}
+
+.path--scrub .path__trend {
+  animation: path-trend-scrub 6.9s linear both paused;
+  animation-delay: calc(var(--scrub) * -6.89s);
+}
+
+.path--scrub .path__stage {
+  animation: none;
+  opacity: 0.45;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.path--scrub .path__stage--current {
+  opacity: 1;
+}
+
+.path__control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.path__control-label {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.path__control input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--pen);
+  cursor: ew-resize;
+}
+
+.path__stage-button {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.path__stage-button:hover .path__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.path__stages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.path__stage {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--pen);
+}
+
+.path__years {
+  color: var(--pen);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.path__title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.path__detail {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path__dot {
+    animation: path-morph 6.4s var(--ease-out) both;
+    animation-delay: calc(0.3s + var(--i) * 8ms);
+  }
+
+  .path__trend {
+    animation: path-trend 6.9s linear both;
+  }
+
+  .path__stage {
+    animation: path-stage 0.6s var(--ease-out) both;
+  }
+
+  .path__stage:nth-child(2) {
+    animation-delay: 1.9s;
+  }
+
+  .path__stage:nth-child(3) {
+    animation-delay: 3.2s;
+  }
+
+  .path__stage:nth-child(4) {
+    animation-delay: 4.6s;
+  }
+}
+
+@keyframes path-morph {
+  0%,
+  14% {
+    transform: translate(var(--x0), var(--y0));
+  }
+  32%,
+  44% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  60%,
+  72% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  92%,
+  100% {
+    transform: translate(var(--x3), var(--y3));
+  }
+}
+
+@keyframes path-morph-scrub {
+  0%,
+  14% {
+    transform: translate(var(--x0), var(--y0));
+  }
+  32%,
+  44% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  60%,
+  72% {
+    transform: translate(var(--x2), var(--y2));
+  }
+  92%,
+  100% {
+    transform: translate(var(--x3), var(--y3));
+  }
+}
+
+@keyframes path-trend {
+  0%,
+  88% {
+    stroke-dashoffset: 260;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes path-trend-scrub {
+  0%,
+  88% {
+    stroke-dashoffset: 260;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes path-stage {
+  from {
+    opacity: 0.3;
+    border-top-color: var(--ink);
+  }
+}
+
+@media (max-width: 640px) {
+  .path__stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-5);
+  }
 }
 
 /* ---------- Drawing index (table) ---------- */
@@ -883,4 +1121,309 @@ html {
   padding: var(--space-3) 0;
   font-size: 14px;
   color: var(--ink-soft);
+}
+
+/* ---------- Sheet pens and schematic details ---------- */
+
+.sheet--pen .keynote::before {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+
+.sheet--pen .schedule-table__value,
+.sheet--pen .title-block__number {
+  color: var(--pen);
+}
+
+.detail {
+  margin-top: var(--space-6);
+  max-width: 1040px;
+  color: var(--pen, var(--ink));
+}
+
+.detail__drawing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 960 / 200;
+}
+
+/* On phones the drawing keeps its height and crops its sides instead of shrinking to a sliver. */
+@media (max-width: 640px) {
+  .detail__drawing {
+    aspect-ratio: auto;
+    height: 132px;
+  }
+}
+
+/* Plotter reveal: the drawing is plotted left to right as it scrolls into view. Static where unsupported. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .detail__drawing {
+      animation: plot linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes plot {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.detail__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  color: var(--ink);
+}
+
+/* Detail callout: a split circle with the detail number over the sheet number. */
+.detail__tag {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--pen, var(--ink));
+  border-radius: 50%;
+  background: linear-gradient(var(--pen, var(--ink)), var(--pen, var(--ink))) center / 100% 1.5px no-repeat;
+  color: var(--pen, var(--ink));
+  font-weight: 700;
+  font-variation-settings: "wdth" 85;
+  line-height: 1;
+}
+
+.detail__tag > span:first-child {
+  align-self: end;
+  padding-bottom: 3px;
+  font-size: 13px;
+}
+
+.detail__tag > span:last-child {
+  align-self: start;
+  padding-top: 3px;
+  font-size: 9px;
+}
+
+.detail__title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.detail__scale {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.index-table__pen {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--space-2);
+  background: var(--pen);
+  vertical-align: 0;
+}
+
+/* Pen stock: the drawing field is washed in the sheet's pen; the title block stays white paper. */
+.sheet--pen .sheet__field {
+  background: color-mix(in srgb, var(--pen) 7%, var(--paper));
+}
+
+.sheet--pen .sheet__inner {
+  border-color: var(--pen);
+}
+
+/* Drawing title rule: a heavy pen line over a hairline, as under a drawing title. */
+.sheet--pen .project__header {
+  padding-bottom: var(--space-5);
+  background-image: linear-gradient(var(--pen), var(--pen)), linear-gradient(var(--ink), var(--ink));
+  background-size: 100% 5px, 100% 1px;
+  background-position: left bottom 4px, left bottom;
+  background-repeat: no-repeat;
+}
+
+.sheet--pen .project__summary {
+  margin-top: var(--space-5);
+}
+
+.sheet--pen ::selection {
+  background: var(--pen);
+  color: var(--paper);
+}
+
+/* ---------- Real-data charts ---------- */
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--pen);
+  touch-action: pan-y;
+}
+
+.chart__svg:focus-visible {
+  outline: 2px solid var(--revision);
+  outline-offset: 6px;
+}
+
+.chart__svg text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__grid line {
+  stroke: var(--ink);
+  stroke-opacity: 0.12;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart__grid text,
+.chart__x {
+  fill: var(--ink-soft);
+  font-size: 13px;
+}
+
+.chart__x--hi {
+  fill: var(--pen);
+  font-weight: 700;
+}
+
+.chart__baseline {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart__mark {
+  fill: color-mix(in srgb, var(--pen) 38%, var(--paper));
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    transform 900ms var(--ease-out),
+    fill 160ms var(--ease-out);
+}
+
+.chart__mark--bar {
+  transform-origin: 0% 50%;
+}
+
+.chart__mark--hi,
+.chart__mark--active {
+  fill: var(--pen);
+}
+
+.chart__row-label {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chart__row-value {
+  fill: var(--pen);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chart__row--active .chart__mark {
+  fill: var(--pen);
+}
+
+.chart__area {
+  fill: color-mix(in srgb, var(--pen) 14%, transparent);
+  transition: opacity 1200ms var(--ease-out) 300ms;
+}
+
+.chart__line {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-dashoffset 1800ms var(--ease-out);
+}
+
+.chart__callout circle {
+  fill: var(--pen);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.chart__callout text {
+  fill: var(--pen);
+  font-size: 15px;
+  font-weight: 800;
+  transition: opacity 400ms var(--ease-out) 900ms;
+}
+
+.chart__focus line {
+  stroke: var(--ink);
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart__focus circle {
+  fill: var(--paper);
+  stroke: var(--pen);
+  stroke-width: 2.5;
+}
+
+.chart__focus rect {
+  fill: var(--ink);
+}
+
+.chart__focus text {
+  fill: var(--paper);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Waiting: below the fold, not yet drawn. Only set by JS, so no-JS renders are complete. */
+.chart[data-state="waiting"] .chart__mark {
+  transform: scaleY(0);
+}
+
+.chart[data-state="waiting"] .chart__mark--bar {
+  transform: scaleX(0);
+}
+
+.chart[data-state="waiting"] .chart__line {
+  stroke-dashoffset: 1;
+}
+
+.chart[data-state="waiting"] .chart__area,
+.chart[data-state="waiting"] .chart__callout text {
+  opacity: 0;
+}
+
+.chart__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.chart__title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.chart__source,
+.chart__note {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.chart__note {
+  flex-basis: 100%;
 }

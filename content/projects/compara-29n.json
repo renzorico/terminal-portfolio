@@ -5,7 +5,7 @@
   "category": "product",
   "order": 2,
   "summary": "Voter-information tool for Spain's 29 November 2026 general election: compare 13 parties' sourced positions, topic by topic.",
-  "role": "Sole builder: data curation, sourcing, static site",
+  "role": "Data curation, sourcing, static site",
   "problem": "Voters need to compare party positions on concrete issues without a tool telling them whom to vote for.",
   "data": "Party programmes and statements, each position with URL, date and verbatim quote · Congreso XV-legislature votes from official open data · BOE party lists per province",
   "approach": "30 neutral statements across 11 topics. Users weight topics; parties and statements appear in random order with no ranking by default. Every position is sourced or marked as having no clear position.",

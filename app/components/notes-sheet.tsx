@@ -28,7 +28,7 @@ export default function NotesSheet({ archived }: { archived: Sheet[] }) {
               <ul className="stack-list superseded__list">
                 {archived.map((sheet) => (
                   <li key={sheet.project.slug}>
-                    <a href={sheet.project.links.repo ?? sheet.project.links.live}>
+                    <a href={sheet.project.links.live ?? sheet.project.links.repo}>
                       {sheet.project.title}
                     </a>
                   </li>

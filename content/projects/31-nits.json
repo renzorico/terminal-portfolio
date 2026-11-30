@@ -5,7 +5,7 @@
   "category": "analysis",
   "order": 1,
   "summary": "Short-term rentals and housing rules in Barcelona and four Spanish cities: what the data shows, and what it cannot show.",
-  "role": "Sole builder: data collection, statistical analysis, data story site",
+  "role": "Data collection, statistical analysis, data story site",
   "problem": "Barcelona's housing rules are argued about loudly, but few claims separate what listing data can show from what it cannot.",
   "data": "Four quarterly Airbnb snapshots (Dec 2025 to Sep 2026) for Barcelona, Madrid, Valencia, Málaga and Sevilla · Barcelona's official tourist-flat register · official rents of new leases",
   "approach": "Treated each housing rule as a policy lever: what it says, what the data shows, what the data cannot show. Listings are labelled by the minimum stay they ask, never by legality, and uncertainty comes from resampling host accounts.",
@@ -28,6 +28,183 @@
       "source": "31-nits README"
     }
   ],
+  "chart": {
+    "kind": "columns",
+    "title": "Barcelona listings by the minimum stay they ask, 1 to 40 nights (September 2026)",
+    "unit": "listings",
+    "source": "31 nits site data (minimum_nights.json)",
+    "note": "Listings with open dates. Minimum stays above 40 nights are left out of the chart.",
+    "highlight": [
+      "31",
+      "32"
+    ],
+    "points": [
+      {
+        "label": "1",
+        "value": 3998
+      },
+      {
+        "label": "2",
+        "value": 1804
+      },
+      {
+        "label": "3",
+        "value": 624
+      },
+      {
+        "label": "4",
+        "value": 129
+      },
+      {
+        "label": "5",
+        "value": 65
+      },
+      {
+        "label": "6",
+        "value": 13
+      },
+      {
+        "label": "7",
+        "value": 20
+      },
+      {
+        "label": "8",
+        "value": 2
+      },
+      {
+        "label": "9",
+        "value": 4
+      },
+      {
+        "label": "10",
+        "value": 12
+      },
+      {
+        "label": "11",
+        "value": 1
+      },
+      {
+        "label": "12",
+        "value": 4
+      },
+      {
+        "label": "13",
+        "value": 4
+      },
+      {
+        "label": "14",
+        "value": 5
+      },
+      {
+        "label": "15",
+        "value": 4
+      },
+      {
+        "label": "16",
+        "value": 1
+      },
+      {
+        "label": "17",
+        "value": 2
+      },
+      {
+        "label": "18",
+        "value": 4
+      },
+      {
+        "label": "19",
+        "value": 0
+      },
+      {
+        "label": "20",
+        "value": 4
+      },
+      {
+        "label": "21",
+        "value": 1
+      },
+      {
+        "label": "22",
+        "value": 1
+      },
+      {
+        "label": "23",
+        "value": 4
+      },
+      {
+        "label": "24",
+        "value": 2
+      },
+      {
+        "label": "25",
+        "value": 4
+      },
+      {
+        "label": "26",
+        "value": 1
+      },
+      {
+        "label": "27",
+        "value": 3
+      },
+      {
+        "label": "28",
+        "value": 23
+      },
+      {
+        "label": "29",
+        "value": 5
+      },
+      {
+        "label": "30",
+        "value": 104
+      },
+      {
+        "label": "31",
+        "value": 2293
+      },
+      {
+        "label": "32",
+        "value": 2383
+      },
+      {
+        "label": "33",
+        "value": 34
+      },
+      {
+        "label": "34",
+        "value": 1
+      },
+      {
+        "label": "35",
+        "value": 17
+      },
+      {
+        "label": "36",
+        "value": 1
+      },
+      {
+        "label": "37",
+        "value": 1
+      },
+      {
+        "label": "38",
+        "value": 0
+      },
+      {
+        "label": "39",
+        "value": 0
+      },
+      {
+        "label": "40",
+        "value": 5
+      }
+    ]
+  },
+  "drawing": {
+    "pen": "ochre",
+    "motif": "distribution"
+  },
   "stack": [
     "python",
     "jupyter",
