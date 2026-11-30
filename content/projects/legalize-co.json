@@ -13,9 +13,9 @@
   "result": "A growing open-source corpus of Colombian legislation in Markdown, versioned in git, with 71,500 laws committed in the current repository state.",
   "metrics": [
     {
-      "label": "laws committed",
-      "value": "71,500",
-      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+      "label": "laws committed as Markdown",
+      "value": "71,500+",
+      "source": "legalize-co repo, 71,559 .md files on 2026-11-30"
     }
   ],
   "stack": [

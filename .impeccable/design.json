@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Renzo Rico, Data Scientist",
+  "extensions": {
+    "colorMeta": {
+      "drafting-white": {
+        "role": "neutral",
+        "displayName": "Drafting White",
+        "canonical": "#fbfbf9",
+        "tonalRamp": [
+          "#1f1f1c",
+          "#3a3a35",
+          "#5a5a53",
+          "#7d7d75",
+          "#a3a39b",
+          "#c9c9c1",
+          "#e6e6e0",
+          "#fbfbf9"
+        ]
+      },
+      "sheet-ink": {
+        "role": "neutral",
+        "displayName": "Sheet Ink",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#626262",
+          "#828282",
+          "#a6a6a6",
+          "#cccccc",
+          "#f0f0f0"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#46463f",
+        "tonalRamp": [
+          "#1d1d1a",
+          "#2f2f2a",
+          "#46463f",
+          "#606058",
+          "#7e7e75",
+          "#a1a198",
+          "#c8c8c0",
+          "#edede8"
+        ]
+      },
+      "revision-red": {
+        "role": "primary",
+        "displayName": "Revision Red",
+        "canonical": "#d62718",
+        "tonalRamp": [
+          "#3f0a05",
+          "#6e130b",
+          "#a01d10",
+          "#d62718",
+          "#e85a4c",
+          "#f28b80",
+          "#f8bdb6",
+          "#fde9e6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cover name only, light and full width."
+      },
+      "display-strong": {
+        "displayName": "Display Strong",
+        "purpose": "Role line stacked under the cover name."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Featured project titles on full sheets."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sheet titles: Schedule of drawings, General notes."
+      },
+      "sheet-number": {
+        "displayName": "Sheet Number",
+        "purpose": "Closing cell of every title block."
+      },
+      "measure": {
+        "displayName": "Measure",
+        "purpose": "Metric values in the measurement schedule."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Positioning line and project summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; tabular figures on."
+      },
+      "value": {
+        "displayName": "Value",
+        "purpose": "Title-block cell values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Title-block cell labels and table column heads, uppercase."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and the revision-cloud draw."
+      },
+      {
+        "name": "state-160",
+        "value": "160ms",
+        "purpose": "Button and filter color inversion."
+      },
+      {
+        "name": "toggle-200",
+        "value": "200ms",
+        "purpose": "Schedule row plus/minus toggle."
+      },
+      {
+        "name": "draw-cloud",
+        "value": "1100ms, 400ms delay, clip-path inset left to right",
+        "purpose": "Revision cloud draws on load; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "table-compact",
+        "value": "640px"
+      },
+      {
+        "name": "single-keynotes",
+        "value": "760px"
+      },
+      {
+        "name": "sheet-stack",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary contact action (Email me). Square ink block; inverts on hover.",
+      "html": "<a class=\"ds-button ds-button--solid\" href=\"#\">Email me</a>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid var(--ink);font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out);} .ds-button--solid{background:var(--ink);color:var(--paper);} .ds-button--solid:hover{background:var(--paper);color:var(--ink);} .ds-button:focus-visible{outline:2px solid var(--revision);outline-offset:3px;}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action (LinkedIn / CV). 2px ink outline on paper; fills with ink on hover.",
+      "html": "<a class=\"ds-button ds-button--line\" href=\"#\">LinkedIn / CV</a>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid var(--ink);font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out);} .ds-button--line{background:var(--paper);color:var(--ink);} .ds-button--line:hover{background:var(--ink);color:var(--paper);} .ds-button:focus-visible{outline:2px solid var(--revision);outline-offset:3px;}"
+    },
+    {
+      "name": "Discipline Filter",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Square toggle with count over the schedule of drawings; pressed state fills with ink.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter\" aria-pressed=\"true\">All<span class=\"ds-filter__count\">4</span></button><button class=\"ds-filter\" aria-pressed=\"false\">Machine learning<span class=\"ds-filter__count\">2</span></button></div>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-filters{display:flex;flex-wrap:wrap;gap:8px;} .ds-filter{min-height:40px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:600;cursor:pointer;border-radius:0;transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out);} .ds-filter:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);} .ds-filter[aria-pressed=\"true\"]{background:var(--ink);color:var(--paper);} .ds-filter:focus-visible{outline:2px solid var(--revision);outline-offset:3px;} .ds-filter__count{margin-left:6px;font-weight:400;}"
+    },
+    {
+      "name": "Header Strip",
+      "kind": "nav",
+      "refersTo": "header-strip",
+      "description": "Sticky paper strip with a 1px bottom rule: name left, section links and Email me right.",
+      "html": "<header class=\"ds-strip\"><a class=\"ds-strip__name\" href=\"#\">Renzo Rico</a><nav class=\"ds-strip__nav\"><a href=\"#\">Index</a><a href=\"#\">More projects</a><a href=\"#\">About</a><a class=\"ds-strip__btn\" href=\"#\">Email me</a></nav></header>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--ink);font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;} .ds-strip__name{font-weight:700;text-decoration:none;color:inherit;} .ds-strip__nav{display:flex;align-items:center;gap:24px;font-size:15px;} .ds-strip__nav a{color:inherit;text-decoration:none;} .ds-strip__nav a:hover{text-decoration:underline;text-underline-offset:0.2em;} .ds-strip__btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--paper)!important;font-weight:700;transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out);} .ds-strip__btn:hover{background:var(--paper);color:var(--ink)!important;text-decoration:none!important;} .ds-strip a:focus-visible{outline:2px solid var(--revision);outline-offset:3px;}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "title-block-cell",
+      "description": "Ruled cells of label plus value, closing on the large sheet number.",
+      "html": "<div class=\"ds-tb\"><div class=\"ds-tb__cell\"><span class=\"ds-label\">Drawn by</span><span class=\"ds-tb__value\">Renzo Rico, Barcelona</span></div><div class=\"ds-tb__pair\"><div class=\"ds-tb__cell\"><span class=\"ds-label\">Discipline</span><span class=\"ds-tb__value\">Analysis</span></div><div class=\"ds-tb__cell\"><span class=\"ds-label\">Status</span><span class=\"ds-tb__value\">Live</span></div></div><div class=\"ds-tb__cell\"><span class=\"ds-label\">Sheet</span><span class=\"ds-tb__number\">A-001</span></div></div>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-tb{display:flex;flex-direction:column;width:320px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;font-variant-numeric:tabular-nums;} .ds-tb__cell{padding:10px 16px;border-top:1px solid var(--ink);} .ds-tb>.ds-tb__cell:first-child{border-top:0;} .ds-tb__pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);} .ds-tb__pair>.ds-tb__cell{border-top:0;} .ds-tb__pair>.ds-tb__cell+.ds-tb__cell{border-left:1px solid var(--ink);} .ds-label{font-size:11px;font-weight:500;font-variation-settings:'wdth' 80;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft);} .ds-tb__value{display:block;margin-top:2px;font-size:16px;font-weight:600;line-height:1.35;} .ds-tb__number{display:block;margin-top:4px;font-size:48px;font-weight:800;font-variation-settings:'wdth' 85;line-height:1;letter-spacing:-0.02em;}"
+    },
+    {
+      "name": "Sheet Frame",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Double-ruled sheet: 2px outer frame, 7px gap, 1px inner frame; field plus title-block column.",
+      "html": "<section class=\"ds-sheet\"><div class=\"ds-sheet__inner\"><div class=\"ds-sheet__field\"><h2 class=\"ds-sheet__title\">General notes</h2></div><aside class=\"ds-sheet__side\"><span class=\"ds-label\">Sheet</span><span class=\"ds-sheet__num\">A-901</span></aside></div></section>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-sheet{border:2px solid var(--ink);padding:7px;background:var(--paper);color:var(--ink);font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;} .ds-sheet__inner{border:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 200px;min-height:180px;} .ds-sheet__field{padding:24px 32px;} .ds-sheet__title{font-size:40px;font-weight:800;font-variation-settings:'wdth' 85;line-height:1;letter-spacing:-0.025em;} .ds-sheet__side{border-left:1px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:10px 16px;} .ds-label{font-size:11px;font-weight:500;font-variation-settings:'wdth' 80;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft);} .ds-sheet__num{font-size:44px;font-weight:800;font-variation-settings:'wdth' 85;line-height:1;letter-spacing:-0.02em;}"
+    },
+    {
+      "name": "Revision Mark",
+      "kind": "custom",
+      "refersTo": "revision-note",
+      "description": "Scalloped red cloud, delta and date on entries updated in the last 14 days; draws on load.",
+      "html": "<span class=\"ds-latest\"><span class=\"ds-revision\"><a href=\"#\">UN speeches</a></span><span class=\"ds-revision__note\"><span class=\"ds-revision__delta\"></span>Revised 03 Nov 2026</span></span>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-latest{display:inline-flex;align-items:baseline;gap:12px;margin:24px;font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;color:var(--ink);} .ds-latest a{color:inherit;font-weight:600;text-decoration:none;} .ds-latest a:hover{text-decoration:underline;} .ds-revision{position:relative;display:inline-block;} .ds-revision::after{content:'';position:absolute;inset:-14px -16px;border:12px solid transparent;border-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none' stroke='%23d62718' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 10 A6.2 6.2 0 0 1 24 10'/%3E%3Cpath d='M26 12 A6.2 6.2 0 0 1 26 24'/%3E%3Cpath d='M24 26 A6.2 6.2 0 0 1 12 26'/%3E%3Cpath d='M10 24 A6.2 6.2 0 0 1 10 12'/%3E%3Cpath d='M10 12 A2 2 0 0 1 12 10'/%3E%3Cpath d='M24 10 A2 2 0 0 1 26 12'/%3E%3Cpath d='M26 24 A2 2 0 0 1 24 26'/%3E%3Cpath d='M12 26 A2 2 0 0 1 10 24'/%3E%3C/svg%3E\") 12 round;pointer-events:none;animation:ds-draw-cloud 1100ms var(--ease-out) 400ms backwards;} @keyframes ds-draw-cloud{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0 0 0);}} @media (prefers-reduced-motion:reduce){.ds-revision::after{animation:none;}} .ds-revision__note{color:var(--revision);font-size:13px;font-weight:700;letter-spacing:0.02em;white-space:nowrap;} .ds-revision__delta{display:inline-block;width:0;height:0;margin-right:6px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--revision);vertical-align:-1px;}"
+    },
+    {
+      "name": "Keynotes",
+      "kind": "custom",
+      "refersTo": "keynote-tag",
+      "description": "Problem-to-result case study as circled, numbered keynotes; Result spans full width.",
+      "html": "<ol class=\"ds-keynotes\"><li class=\"ds-keynote\"><span class=\"ds-keynote__term\">Problem</span><p class=\"ds-keynote__text\">Public sources nobody had cleaned.</p></li><li class=\"ds-keynote\"><span class=\"ds-keynote__term\">Data</span><p class=\"ds-keynote__text\">8,000+ speeches, 1946 to today.</p></li><li class=\"ds-keynote ds-keynote--result\"><span class=\"ds-keynote__term\">Result</span><p class=\"ds-keynote__text\">A deployed tool people use.</p></li></ol>",
+      "css": ":host{--paper:#fbfbf9;--ink:#141414;--ink-soft:#46463f;--revision:#d62718;--ease-out:cubic-bezier(0.16,1,0.3,1);}.ds-keynotes{list-style:none;counter-reset:ds-keynote;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;padding:0;margin:0;font-family:var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;color:var(--ink);} .ds-keynote{counter-increment:ds-keynote;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;} .ds-keynote::before{content:counter(ds-keynote);grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;font-size:13px;font-weight:700;line-height:1;} .ds-keynote__term{font-weight:700;font-size:16px;} .ds-keynote__text{margin:2px 0 0;font-size:16px;line-height:1.55;} .ds-keynote--result{grid-column:1/-1;} .ds-keynote--result .ds-keynote__text{font-size:19px;font-weight:600;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drawing Set",
+    "overview": "The site is an architect's sheet set for public-data work. Every section is a sheet: a double-ruled frame around a drawing field, with a title block down the right edge that closes on a large sheet number. The cover sheet carries the name, the positioning line and a drawing index. Each featured project gets a full sheet. The rest sit in a schedule of drawings, and archived work is listed as superseded. The world gets its authority from drafting conventions, not decoration: rules, tables, numbered keynotes, sourced measurements and revision marks.\n\nThe page is flat, monochrome and dense the way a drawing set is dense: one paper ground, one ink and one red. Hierarchy comes from Archivo's weight and width axes and from rule weight (2px for frames and table heads, 1px for every other division). Nothing floats, nothing is rounded except the keynote circles, and nothing casts a shadow.\n\nContent drives the layout. Projects come from `content/projects/*.json`, and the `tier` field picks the drawing type: `featured` gets a full sheet (A-1xx), `standard` gets an expandable schedule row (A-2xx) and `archive` goes to the superseded list on the notes sheet (A-9xx). Sheet numbers come from tier and order. A revision cloud appears automatically on any entry whose `updatedAt` falls within the last 14 days. No component depends on a particular project existing.",
+    "keyCharacteristics": [
+      "Double-ruled sheet frames (2px outer, 7px gap, 1px inner) around every major section.",
+      "A title block on the right that always ends in a large sheet number in its bottom cell.",
+      "One typeface (Archivo) across weights 300 to 800 and widths 80 to 100, with tabular figures everywhere.",
+      "Revision red appears only on content-driven revision marks and on the keyboard focus ring.",
+      "Tier-driven layout: the content file decides the sheet type, never a hand-placed composition."
+    ],
+    "rules": [
+      {
+        "name": "The Revision Rule",
+        "body": "Red means \"changed within the revision window\" (14 days, `REVISION_WINDOW_DAYS` in `lib/sheets.ts`). Never use it for emphasis, links, buttons, categories or status. The keyboard focus ring is its only non-revision use.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Divisions, frames, tables and buttons share one ink. Hierarchy comes from rule weight (2px vs 1px) and type weight, never from extra greys or tints. The single exception is the 8% ink wash on filter hover.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettering Rule",
+        "body": "Tracked uppercase belongs to title-block labels and column heads only. Labels name a cell or column that holds a value. They are never placed above a heading as decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Axis Rule",
+        "body": "Use condensed widths (`wdth` 80 to 88) only at weight 700 or above, or for labels. Light display stays at full width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Paper does not lift. Express structure with rule weight and the double frame, never with `box-shadow`, gradients or tinted panels.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do frame every major section as a sheet: 2px ink outer frame, 7px gap, 1px inner frame, and a title block that ends in its sheet number.",
+      "Do let `tier` in the content file choose the drawing type (featured sheet, schedule row, superseded list), and derive sheet numbers from tier and order (A-1xx, A-2xx, A-9xx).",
+      "Do reserve revision red (#d62718) for entries updated within the 14-day window, plus the focus ring.",
+      "Do keep tabular figures on, so dates, sheet numbers and measurements align.",
+      "Do show every measurement with its source line, and drop the measurement table entirely when there are no metrics."
+    ],
+    "donts": [
+      "Don't add drop shadows, gradients, tinted panels or floating cards. Depth is rule weight and the double frame.",
+      "Don't round rectangular corners. The circle belongs only to keynote numbers.",
+      "Don't use red for emphasis, links, categories, status or calls to action.",
+      "Don't put tracked uppercase labels above headings as eyebrows. Labels name title-block cells and table columns only.",
+      "Don't bring back the terminal/CLI look (monospace prompts, green-on-black). PRODUCT.md retires it."
+    ]
+  }
+}

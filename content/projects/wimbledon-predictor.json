@@ -15,12 +15,12 @@
     {
       "label": "live accuracy",
       "value": "55% (53 resolved)",
-      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+      "source": "live prediction log, Wimbledon 2026"
     },
     {
-      "label": "training matches",
+      "label": "ATP matches in training data",
       "value": "74,848",
-      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+      "source": "wimbledon-predictor README"
     }
   ],
   "stack": [

@@ -1,38 +1,39 @@
-import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const TITLE = "Renzo Rico, Data Scientist";
+const DESCRIPTION =
+  "Public-interest data, from raw source to working tool: laws, elections, speeches and cities. Data scientist in Barcelona.";
 
 export const metadata: Metadata = {
-  title: "Renzo Rico — Data Scientist",
-  description:
-    "Data scientist building AI-powered products end to end. Python, LLMs, ML, NLP, SQL — from data collection to deployment.",
+  title: TITLE,
+  description: DESCRIPTION,
   metadataBase: new URL("https://renzorico.com"),
   openGraph: {
-    title: "Renzo Rico — Data Scientist",
-    description:
-      "Building AI-powered products end to end. Python, LLMs, ML, NLP, SQL.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://renzorico.com",
-    siteName: "renzorico.com",
+    siteName: "Renzo Rico",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Renzo Rico — Data Scientist",
-    description:
-      "Building AI-powered products end to end. Python, LLMs, ML, NLP, SQL.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fbfbf9",
 };
 
 export default function RootLayout({
@@ -41,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jetbrainsMono.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body>{children}</body>
     </html>
   );

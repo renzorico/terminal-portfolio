@@ -13,14 +13,9 @@
   "result": "A live public quiz experience for Colombia 2026 that helps users compare six candidates across seven key topics using documented sources and a transparent methodology.",
   "metrics": [
     {
-      "label": "candidates compared",
-      "value": "6",
-      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
-    },
-    {
       "label": "quiz questions",
       "value": "25",
-      "source": "Carried over from portfolio v1; not yet re-verified against the repo"
+      "source": "colombia-matcher README"
     }
   ],
   "stack": [
