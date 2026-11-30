@@ -1,0 +1,40 @@
+{
+  "slug": "matcha-index",
+  "title": "Matcha Index",
+  "tier": "featured",
+  "category": "analysis",
+  "order": 5,
+  "summary": "Does the share of trend places (matcha, specialty coffee, pilates, brunch) in a neighbourhood track who lives there? Eight cities compared.",
+  "role": "Sole builder: data collection, place classification, statistical analysis, data story",
+  "problem": "Gentrification is often read from the shopfronts, but that impression is rarely tested against who actually lives in a neighbourhood.",
+  "data": "Overture Maps places · Open Data BCN demographics · INEGI census 2020 · Madrid register, Berlin MSS 2025, Paris INSEE 2023 · Inside Airbnb · Barcelona, Madrid, Lisbon, Paris, Berlin, Mexico City, Bogotá, Medellín",
+  "approach": "The Matcha Index is trend places divided by trend plus traditional places per neighbourhood, with a classifier that knows local names (tasca, Kneipe, Späti, bar-tabac). It is compared with foreign-resident share, or a proxy where none is published, using partial Spearman correlation that controls for distance to the centre.",
+  "challenge": "Each city publishes different units and different demographics. Where foreign residents are not published, the analysis uses a labelled proxy (entire-home Airbnb density, affluence), and Medellín stays descriptive only.",
+  "result": "One method applied across eight cities, with the limits of each city's data stated, and a self-contained data story page.",
+  "metrics": [
+    {
+      "label": "cities compared",
+      "value": "8",
+      "source": "gentrification-analysis README"
+    },
+    {
+      "label": "minimum classified places per neighbourhood",
+      "value": "30",
+      "source": "gentrification-analysis README, method"
+    }
+  ],
+  "stack": [
+    "python",
+    "geospatial-data",
+    "spearman-correlation",
+    "d3",
+    "data-storytelling"
+  ],
+  "links": {
+    "live": "https://matchaindex.vercel.app/",
+    "repo": "https://github.com/renzorico/gentrification-analysis"
+  },
+  "status": "live",
+  "updatedAt": "2026-11-30",
+  "source": "manual"
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "compara-29n",
+  "title": "Compara 29N",
+  "tier": "standard",
+  "category": "product",
+  "order": 2,
+  "summary": "Voter-information tool for Spain's 29 November 2026 general election: compare 13 parties' sourced positions, topic by topic.",
+  "role": "Sole builder: data curation, sourcing, static site",
+  "problem": "Voters need to compare party positions on concrete issues without a tool telling them whom to vote for.",
+  "data": "Party programmes and statements, each position with URL, date and verbatim quote · Congreso XV-legislature votes from official open data · BOE party lists per province",
+  "approach": "30 neutral statements across 11 topics. Users weight topics; parties and statements appear in random order with no ranking by default. Every position is sourced or marked as having no clear position.",
+  "challenge": "Staying neutral across 13 parties: the same sourcing standard for every party, a neutrality audit, and a public list of what could not be sourced.",
+  "result": "A live, client-side tool with no cookies and no stored answers, tested and validated on every deploy.",
+  "metrics": [
+    {
+      "label": "parties compared",
+      "value": "13",
+      "source": "spanish-elections-2026 README"
+    },
+    {
+      "label": "statements across 11 topics",
+      "value": "30",
+      "source": "spanish-elections-2026 README"
+    }
+  ],
+  "stack": [
+    "javascript",
+    "python",
+    "open-data",
+    "vercel"
+  ],
+  "links": {
+    "live": "https://compara29n.vercel.app",
+    "repo": "https://github.com/renzorico/spanish-elections-2026"
+  },
+  "status": "live",
+  "updatedAt": "2026-11-29",
+  "source": "manual"
+}

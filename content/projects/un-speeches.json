@@ -1,9 +1,9 @@
 {
   "slug": "un-speeches",
   "title": "UN speeches",
-  "tier": "standard",
+  "tier": "featured",
   "category": "ml",
-  "order": 1,
+  "order": 6,
   "summary": "NLP exploration of 8,000+ UN General Debate speeches with topic classification and an interactive Streamlit app.",
   "role": "Sole builder — corpus pipeline, NLP, Streamlit dashboard",
   "problem": "UN General Assembly speeches contain decades of geopolitical signal, but they are difficult to explore systematically without a purpose-built analysis workflow.",

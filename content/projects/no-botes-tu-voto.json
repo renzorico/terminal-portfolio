@@ -3,7 +3,7 @@
   "title": "No botes tu voto",
   "tier": "featured",
   "category": "product",
-  "order": 2,
+  "order": 7,
   "summary": "Live voter-alignment quiz for Colombia 2026: 25 questions matched against six candidates' documented, sourced positions.",
   "role": "Sole builder — data curation, LLM classification, Next.js frontend",
   "problem": "Presidential campaigns produce long, ambiguous political messaging, but voters need a clearer way to compare candidates on concrete issues.",

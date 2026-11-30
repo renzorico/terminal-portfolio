@@ -1,0 +1,45 @@
+{
+  "slug": "31-nits",
+  "title": "31 nits",
+  "tier": "featured",
+  "category": "analysis",
+  "order": 1,
+  "summary": "Short-term rentals and housing rules in Barcelona and four Spanish cities: what the data shows, and what it cannot show.",
+  "role": "Sole builder: data collection, statistical analysis, data story site",
+  "problem": "Barcelona's housing rules are argued about loudly, but few claims separate what listing data can show from what it cannot.",
+  "data": "Four quarterly Airbnb snapshots (Dec 2025 to Sep 2026) for Barcelona, Madrid, Valencia, Málaga and Sevilla · Barcelona's official tourist-flat register · official rents of new leases",
+  "approach": "Treated each housing rule as a policy lever: what it says, what the data shows, what the data cannot show. Listings are labelled by the minimum stay they ask, never by legality, and uncertainty comes from resampling host accounts.",
+  "challenge": "Keeping every claim inside what the data supports: a minimum stay is a setting, not a contract, so differences between cities had to be tested before reading any effect of the law into them.",
+  "result": "41.7% of Barcelona's listings with open dates ask for 31 nights or more, against 7.8% in Madrid. The data cannot single out the effect of the seasonal-rent limit, and the site says so.",
+  "metrics": [
+    {
+      "label": "Barcelona listings asking 31+ nights",
+      "value": "41.7%",
+      "source": "31-nits README, September 2026 snapshot"
+    },
+    {
+      "label": "Barcelona listings with open dates",
+      "value": "11,737",
+      "source": "31-nits README, September 2026 snapshot"
+    },
+    {
+      "label": "cities compared",
+      "value": "5",
+      "source": "31-nits README"
+    }
+  ],
+  "stack": [
+    "python",
+    "jupyter",
+    "bootstrap-resampling",
+    "typescript",
+    "data-storytelling"
+  ],
+  "links": {
+    "live": "https://31-nits.vercel.app/",
+    "repo": "https://github.com/renzorico/31-nits"
+  },
+  "status": "live",
+  "updatedAt": "2026-11-24",
+  "source": "manual"
+}

@@ -1,9 +1,9 @@
 {
   "slug": "the-london-bible",
   "title": "The London Bible",
-  "tier": "featured",
+  "tier": "standard",
   "category": "analysis",
-  "order": 3,
+  "order": 1,
   "summary": "Interactive atlas that layers density, transport, amenities and civic infrastructure across London in one map.",
   "role": "Sole builder — data pipeline, geospatial normalization, map UI",
   "problem": "London is experienced as layers — transport, density, amenities, schools, hospitals, housing, and geography — but those layers are rarely explored together in one place.",
