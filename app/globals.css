@@ -88,6 +88,7 @@ html {
   height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
@@ -338,237 +339,217 @@ html {
   max-width: 860px;
 }
 
-/* ---------- Path drawing: architecture to data (cover) ---------- */
+/* ---------- Cover: dot hero and career ---------- */
 
-.path {
-  --pen: #1b5fa6;
-  margin-top: var(--space-6);
-  max-width: 1040px;
+/* The hero is the whole top of the cover: words on the left, the scene frame on the
+   right, one canvas behind both so dots cross the sheet between scenes. */
+.hero {
+  --hero-ink: #1b5fa6;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  grid-template-rows: auto auto;
+  gap: var(--space-4) var(--space-7);
+  cursor: crosshair;
+  touch-action: pan-y;
 }
 
-.path__drawing {
-  display: block;
+.hero__canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
+  pointer-events: none;
 }
 
-.path__ghost line {
-  stroke: var(--ink);
-  stroke-width: 1;
-  opacity: 0.22;
-  vector-effect: non-scaling-stroke;
+.hero__words {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  cursor: auto;
 }
 
-.path__axes line {
-  stroke: var(--ink);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
+.hero__frame {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  height: clamp(380px, 38vw, 560px);
 }
 
-.path__trend {
-  stroke: var(--pen);
-  stroke-width: 2.5;
-  stroke-dasharray: 260;
-  stroke-dashoffset: 0;
-  vector-effect: non-scaling-stroke;
+.hero__words .cover__name {
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
 }
 
-/* Still frame = the last stage; the animation starts from the house. */
-.path__dot {
-  fill: var(--pen);
-  transform: translate(var(--x3), var(--y3));
-}
-
-/* Scrubbing: a fresh, paused copy of each animation (new name, so it restarts at time 0)
-   sits at the slider's point in its timeline through a negative delay. */
-.path--scrub .path__dot {
-  animation: path-morph-scrub 6.4s var(--ease-out) both paused;
-  animation-delay: calc(var(--scrub) * -6.39s);
-}
-
-.path--scrub .path__trend {
-  animation: path-trend-scrub 6.9s linear both paused;
-  animation-delay: calc(var(--scrub) * -6.89s);
-}
-
-.path--scrub .path__stage {
-  animation: none;
-  opacity: 0.45;
-  transition: opacity 200ms var(--ease-out);
-}
-
-.path--scrub .path__stage--current {
-  opacity: 1;
-}
-
-.path__control {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-3);
-}
-
-.path__control-label {
-  flex: none;
+.hero__fallback {
+  position: absolute;
+  inset: auto 0 var(--space-4);
   color: var(--ink-soft);
   font-size: 14px;
 }
 
-.path__control input {
-  flex: 1;
-  min-width: 0;
-  height: 32px;
-  accent-color: var(--pen);
-  cursor: ew-resize;
+.hero__panel {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--ink);
+  cursor: auto;
 }
 
-.path__stage-button {
+.hero__scenes {
   display: grid;
-  gap: 2px;
-  padding: 0;
+  align-content: start;
+}
+
+.hero__scene {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 7px 0;
   border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
   background: none;
-  color: inherit;
+  color: var(--ink-soft);
   font: inherit;
+  font-size: 15px;
   text-align: left;
   cursor: pointer;
 }
 
-.path__stage-button:hover .path__title {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.hero__scene:hover {
+  color: var(--ink);
 }
 
-.path__stages {
+.hero__scene[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hero__scene-number {
+  font-size: 12px;
+  font-weight: 700;
+  font-variation-settings: "wdth" 85;
+}
+
+.hero__progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--hero-ink);
+  transform-origin: 0 50%;
+  animation: hero-progress linear both;
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.hero__unit {
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 85;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero__text {
+  margin-top: var(--space-2);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.hero__legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
+  font-size: 13px;
+}
+
+.hero__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero__swatch {
+  width: 10px;
+  height: 10px;
+}
+
+.hero__source {
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.career {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
-  margin-top: var(--space-3);
+  margin-top: var(--space-6);
 }
 
-.path__stage {
+.career__stage {
   display: grid;
   align-content: start;
   gap: 2px;
   padding-top: var(--space-3);
-  border-top: 2px solid var(--pen);
+  border-top: 2px solid var(--ink);
 }
 
-.path__years {
-  color: var(--pen);
+.career__years {
   font-size: 13px;
   font-weight: 700;
 }
 
-.path__title {
+.career__title {
   font-size: 17px;
   font-weight: 700;
 }
 
-.path__detail {
+.career__detail {
   color: var(--ink-soft);
   font-size: 14px;
   line-height: 1.4;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .path__dot {
-    animation: path-morph 6.4s var(--ease-out) both;
-    animation-delay: calc(0.3s + var(--i) * 8ms);
+@media (max-width: 1180px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .path__trend {
-    animation: path-trend 6.9s linear both;
-  }
-
-  .path__stage {
-    animation: path-stage 0.6s var(--ease-out) both;
-  }
-
-  .path__stage:nth-child(2) {
-    animation-delay: 1.9s;
-  }
-
-  .path__stage:nth-child(3) {
-    animation-delay: 3.2s;
-  }
-
-  .path__stage:nth-child(4) {
-    animation-delay: 4.6s;
-  }
-}
-
-@keyframes path-morph {
-  0%,
-  14% {
-    transform: translate(var(--x0), var(--y0));
-  }
-  32%,
-  44% {
-    transform: translate(var(--x1), var(--y1));
-  }
-  60%,
-  72% {
-    transform: translate(var(--x2), var(--y2));
-  }
-  92%,
-  100% {
-    transform: translate(var(--x3), var(--y3));
-  }
-}
-
-@keyframes path-morph-scrub {
-  0%,
-  14% {
-    transform: translate(var(--x0), var(--y0));
-  }
-  32%,
-  44% {
-    transform: translate(var(--x1), var(--y1));
-  }
-  60%,
-  72% {
-    transform: translate(var(--x2), var(--y2));
-  }
-  92%,
-  100% {
-    transform: translate(var(--x3), var(--y3));
-  }
-}
-
-@keyframes path-trend {
-  0%,
-  88% {
-    stroke-dashoffset: 260;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes path-trend-scrub {
-  0%,
-  88% {
-    stroke-dashoffset: 260;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes path-stage {
-  from {
-    opacity: 0.3;
-    border-top-color: var(--ink);
+  .hero__words,
+  .hero__frame,
+  .hero__panel {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
 
 @media (max-width: 640px) {
-  .path__stages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--space-5);
+  .hero__panel,
+  .career {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .hero__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__frame {
+    height: 340px;
   }
 }
 
@@ -1258,172 +1239,42 @@ html {
   color: var(--paper);
 }
 
-/* ---------- Real-data charts ---------- */
+/* ---------- Dot drawings on project sheets ---------- */
 
-.chart__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  color: var(--pen);
+.dots__stage {
+  position: relative;
+  height: clamp(300px, 34vw, 460px);
+  cursor: crosshair;
   touch-action: pan-y;
 }
 
-.chart__svg:focus-visible {
-  outline: 2px solid var(--revision);
-  outline-offset: 6px;
-}
-
-.chart__svg text {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-
-.chart__grid line {
-  stroke: var(--ink);
-  stroke-opacity: 0.12;
-  vector-effect: non-scaling-stroke;
-}
-
-.chart__grid text,
-.chart__x {
-  fill: var(--ink-soft);
-  font-size: 13px;
-}
-
-.chart__x--hi {
-  fill: var(--pen);
-  font-weight: 700;
-}
-
-.chart__baseline {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-
-.chart__mark {
-  fill: color-mix(in srgb, var(--pen) 38%, var(--paper));
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition:
-    transform 900ms var(--ease-out),
-    fill 160ms var(--ease-out);
-}
-
-.chart__mark--bar {
-  transform-origin: 0% 50%;
-}
-
-.chart__mark--hi,
-.chart__mark--active {
-  fill: var(--pen);
-}
-
-.chart__row-label {
-  fill: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.chart__row-value {
-  fill: var(--pen);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.chart__row--active .chart__mark {
-  fill: var(--pen);
-}
-
-.chart__area {
-  fill: color-mix(in srgb, var(--pen) 14%, transparent);
-  transition: opacity 1200ms var(--ease-out) 300ms;
-}
-
-.chart__line {
-  fill: none;
-  stroke: var(--pen);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  vector-effect: non-scaling-stroke;
-  transition: stroke-dashoffset 1800ms var(--ease-out);
-}
-
-.chart__callout circle {
-  fill: var(--pen);
-  stroke: var(--paper);
-  stroke-width: 2;
-}
-
-.chart__callout text {
-  fill: var(--pen);
-  font-size: 15px;
-  font-weight: 800;
-  transition: opacity 400ms var(--ease-out) 900ms;
-}
-
-.chart__focus line {
-  stroke: var(--ink);
-  stroke-dasharray: 3 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.chart__focus circle {
-  fill: var(--paper);
-  stroke: var(--pen);
-  stroke-width: 2.5;
-}
-
-.chart__focus rect {
-  fill: var(--ink);
-}
-
-.chart__focus text {
-  fill: var(--paper);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-/* Waiting: below the fold, not yet drawn. Only set by JS, so no-JS renders are complete. */
-.chart[data-state="waiting"] .chart__mark {
-  transform: scaleY(0);
-}
-
-.chart[data-state="waiting"] .chart__mark--bar {
-  transform: scaleX(0);
-}
-
-.chart[data-state="waiting"] .chart__line {
-  stroke-dashoffset: 1;
-}
-
-.chart[data-state="waiting"] .chart__area,
-.chart[data-state="waiting"] .chart__callout text {
-  opacity: 0;
-}
-
-.chart__caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-4);
+.dots__caption {
+  display: grid;
+  gap: var(--space-1);
   margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ink);
 }
 
-.chart__title {
-  font-size: 16px;
-  font-weight: 700;
+.dots__unit {
+  font-size: 22px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 85;
 }
 
-.chart__source,
-.chart__note {
-  color: var(--ink-soft);
-  font-size: 14px;
+.dots__text {
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-.chart__note {
-  flex-basis: 100%;
+/* Running text is set justified, like the notes on a drawing: both edges aligned, hyphenated. */
+.cover__intro p,
+.keynote__text,
+.notes li,
+.dots__text,
+.hero__text {
+  text-align: justify;
+  hyphens: auto;
+  text-wrap: wrap;
 }

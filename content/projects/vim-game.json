@@ -28,30 +28,6 @@
       "source": "vim-practice docs/BITACORA.md"
     }
   ],
-  "chart": {
-    "kind": "bars",
-    "title": "Cross-vendor review of the frozen contracts: findings per round",
-    "unit": "findings",
-    "source": "vim-practice docs/BITACORA.md",
-    "note": "Codex reviewed what Claude designed. Fixing the findings changed the design, not only the types.",
-    "highlight": [
-      "Round 3"
-    ],
-    "points": [
-      {
-        "label": "Round 1",
-        "value": 15
-      },
-      {
-        "label": "Round 2",
-        "value": 5
-      },
-      {
-        "label": "Round 3",
-        "value": 1
-      }
-    ]
-  },
   "drawing": {
     "pen": "green",
     "motif": "buffer"

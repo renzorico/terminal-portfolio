@@ -5,9 +5,8 @@ export const PROFILE = {
   location: "Barcelona",
   /** Cover intro, in reading order. Written in Renzo's voice: keep his phrasing when editing. */
   intro: [
-    "I trained as an architect and then worked as a BIM modeler, where a building is really a database of walls, slabs and pipes.",
-    "In 2023 I moved to the data side for good -> statistics, programming, machine learning. Now I take public data (laws, elections, cities) from the raw source to something people can actually use.",
-    "And I really enjoy the last step, drawing the data: charts, maps, scroll stories... most projects here end in something you can look at and play with (this page included, drag the slider below).",
+    "Architect turned data scientist. I take public data (laws, elections, cities) from the raw source to something people can actually use... and I really enjoy the last step, drawing it.",
+    "Every dot here is a real record from one of my projects (go on, push them around).",
   ],
   lookingFor: "A Data Scientist or Data Analyst role where the job is to build things and ship them.",
   email: "renzorico10@gmail.com",
@@ -16,7 +15,7 @@ export const PROFILE = {
     github: "https://github.com/renzorico",
   },
   /**
-   * The path from architecture to data, drawn on the cover. Facts from the
+   * The path from architecture to data, listed under the cover hero. Facts from the
    * vault profile (AI/Profile/About me.md); keep them to what a CV can back.
    */
   path: [

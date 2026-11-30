@@ -28,37 +28,6 @@
       "source": "reforma-explica README, full run"
     }
   ],
-  "chart": {
-    "kind": "bars",
-    "title": "Reformed articles explained per law, full run with 0 failures",
-    "unit": "articles",
-    "source": "reforma-explica README, full run",
-    "highlight": [
-      "Código Penal"
-    ],
-    "points": [
-      {
-        "label": "Código Penal",
-        "value": 69
-      },
-      {
-        "label": "Estatuto Tributario",
-        "value": 54
-      },
-      {
-        "label": "Código de Procedimiento Penal",
-        "value": 48
-      },
-      {
-        "label": "Constitución Política",
-        "value": 43
-      },
-      {
-        "label": "Código de Tránsito",
-        "value": 41
-      }
-    ]
-  },
   "drawing": {
     "pen": "green",
     "motif": "diff"

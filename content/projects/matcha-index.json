@@ -23,53 +23,10 @@
       "source": "gentrification-analysis README, method"
     }
   ],
-  "chart": {
-    "kind": "bars",
-    "title": "Median share of trend places per neighbourhood, by city",
-    "unit": "%",
-    "source": "gentrification-analysis story data",
-    "note": "In Barcelona the index tracks the share of Global North expats (Spearman ρ 0.76 across 56 barris). In Paris, foreign residents show no such link (ρ −0.12).",
-    "highlight": [
-      "Barcelona"
-    ],
-    "points": [
-      {
-        "label": "Paris",
-        "value": 21.1
-      },
-      {
-        "label": "Berlin",
-        "value": 21.1
-      },
-      {
-        "label": "Lisbon",
-        "value": 17.8
-      },
-      {
-        "label": "Barcelona",
-        "value": 14.5
-      },
-      {
-        "label": "Madrid",
-        "value": 12.2
-      },
-      {
-        "label": "Bogotá",
-        "value": 11.7
-      },
-      {
-        "label": "Medellín",
-        "value": 7.5
-      },
-      {
-        "label": "Mexico City",
-        "value": 6.5
-      }
-    ]
-  },
   "drawing": {
     "pen": "olive",
-    "motif": "block-plan"
+    "motif": "block-plan",
+    "scene": "matcha"
   },
   "stack": [
     "python",

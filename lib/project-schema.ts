@@ -53,28 +53,6 @@ export const DRAWING_MOTIFS = [
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-export const CHART_KINDS = ["columns", "bars", "line"] as const;
-
-/**
- * A real chart for a sheet, drawn from the project's own published data.
- * Every chart names its source, like every metric. `highlight` labels are
- * drawn in full pen and annotated with their value; `note` is the caveat line.
- */
-const ChartSchema = z
-  .object({
-    kind: z.enum(CHART_KINDS),
-    title: z.string().min(1).max(90),
-    unit: z.string().min(1).max(24).optional(),
-    source: z.string().min(1),
-    note: z.string().min(1).max(200).optional(),
-    highlight: z.array(z.string().min(1)).max(4).default([]),
-    points: z
-      .array(z.object({ label: z.string().min(1), value: z.number().finite() }).strict())
-      .min(3)
-      .max(120),
-  })
-  .strict();
-
 const MetricSchema = z.object({
   label: z.string().min(1),
   value: z.string().min(1),
@@ -98,13 +76,13 @@ export const ProjectSchema = z
     challenge: z.string().min(1),
     result: z.string().min(1),
     metrics: z.array(MetricSchema).default([]),
-    /** Real-data chart; replaces the schematic drawing when present. */
-    chart: ChartSchema.optional(),
     /** Sheet personality. Optional: missing entries fall back to a default per category. */
     drawing: z
       .object({
         pen: z.enum(DRAWING_PENS),
         motif: z.enum(DRAWING_MOTIFS),
+        /** A dot scene in public/hero/manifest.json drawn from this project's data; replaces the motif when present. */
+        scene: z.string().regex(SLUG_PATTERN).optional(),
       })
       .strict()
       .optional(),
@@ -126,4 +104,3 @@ export type ProjectTier = (typeof PROJECT_TIERS)[number];
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 export type DrawingPen = (typeof DRAWING_PENS)[number];
 export type DrawingMotif = (typeof DRAWING_MOTIFS)[number];
-export type ProjectChart = z.infer<typeof ChartSchema>;

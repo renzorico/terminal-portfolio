@@ -4,7 +4,7 @@ import { resolveDrawing } from "@/lib/drawing";
 import { formatDate, type Sheet } from "@/lib/sheets";
 
 import Keynotes from "./keynotes";
-import ProjectChart from "./project-chart";
+import DotField from "./dot-field";
 import ProjectFacts from "./project-facts";
 import RevisionMark, { RevisionNote } from "./revision-mark";
 import SheetDrawing from "./sheet-drawing";
@@ -39,9 +39,9 @@ export default function ProjectSheet({ sheet }: { sheet: Sheet }) {
             {sheet.isRevised && <RevisionNote date={formatDate(project.updatedAt)} />}
           </div>
           <p className="project__summary">{project.summary}</p>
-          {project.chart ? (
-            <div className="detail detail--chart">
-              <ProjectChart chart={project.chart} label={project.title} />
+          {project.drawing?.scene ? (
+            <div className="detail">
+              <DotField variant="sheet" sceneIds={[project.drawing.scene]} />
             </div>
           ) : (
             <figure className="detail">

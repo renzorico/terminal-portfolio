@@ -1,0 +1,231 @@
+{
+  "particles": 12500,
+  "scenes": [
+    {
+      "id": "bim",
+      "title": "A BIM model",
+      "caption": "Where I started: architecture, then BIM. A six-storey frame drawn with 12,500 dots, coloured by element category.",
+      "unit": "1 building",
+      "source": "Drawn for this page",
+      "anchor": "#about",
+      "count": 12496,
+      "aspect": 0.8676,
+      "view": [
+        0.0,
+        0.0,
+        0.8676,
+        1.0
+      ],
+      "palette": [
+        "#3a3fae",
+        "#1b5fa6",
+        "#7fbcc4",
+        "#8f5800"
+      ],
+      "legend": [
+        "Columns",
+        "Slabs and beams",
+        "Curtain wall",
+        "Core"
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "The same model, as data",
+      "caption": "Same dots, regrouped by category. A BIM model is really a database, which is how I ended up in data.",
+      "unit": "1 model = 1 table",
+      "source": "The building before",
+      "anchor": "#about",
+      "count": 12496,
+      "aspect": 1.5746,
+      "view": [
+        0.0,
+        0.0,
+        1.0,
+        0.6351
+      ],
+      "palette": [
+        "#3a3fae",
+        "#1b5fa6",
+        "#7fbcc4",
+        "#8f5800"
+      ],
+      "legend": [
+        "Columns",
+        "Slabs and beams",
+        "Curtain wall",
+        "Core"
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Barcelona's street trees",
+      "caption": "145,397 street trees. One dot is about 12 trees, coloured by planting year (only 22% have a date).",
+      "unit": "1 dot ≈ 12 trees",
+      "source": "Open Data BCN, via Barcelona plantings",
+      "anchor": "#trees-barcelona",
+      "count": 12500,
+      "aspect": 0.8283,
+      "view": [
+        0.1165,
+        0.1202,
+        0.7856,
+        0.9205
+      ],
+      "palette": [
+        "#c8c8bf",
+        "#9bb36a",
+        "#56701a",
+        "#1f3d0c"
+      ],
+      "legend": [
+        "No planting date",
+        "2007–2013",
+        "2014–2019",
+        "2020–2026"
+      ]
+    },
+    {
+      "id": "listings",
+      "title": "Airbnb, on the legal line",
+      "caption": "11,737 Barcelona listings with open dates, one dot each. Over 4 in 10 ask for 31 nights or more, just past the tourist-flat limit.",
+      "unit": "1 dot = 1 listing",
+      "source": "Inside Airbnb, September 2026, via 31 nits",
+      "anchor": "#31-nits",
+      "count": 11737,
+      "aspect": 0.9216,
+      "view": [
+        0.2309,
+        0.239,
+        0.8513,
+        0.8193
+      ],
+      "palette": [
+        "#d9c39a",
+        "#8f5800",
+        "#1b5fa6"
+      ],
+      "legend": [
+        "Under 31 nights",
+        "Exactly 31",
+        "Over 31"
+      ]
+    },
+    {
+      "id": "matcha",
+      "title": "Matcha, pilates and brunch",
+      "caption": "10,008 classified places in Barcelona, one dot each, placed at random inside their neighbourhood. Trend places in green.",
+      "unit": "1 dot = 1 place",
+      "source": "Overture Maps places, via Matcha Index",
+      "anchor": "#matcha-index",
+      "count": 10008,
+      "aspect": 0.7593,
+      "view": [
+        0.0,
+        0.0,
+        0.7593,
+        1.0
+      ],
+      "palette": [
+        "#c8c8bf",
+        "#56701a"
+      ],
+      "legend": [
+        "Traditional (bar, bakery, tasca...)",
+        "Trend (matcha, specialty coffee, pilates...)"
+      ]
+    },
+    {
+      "id": "laws",
+      "title": "Colombia's laws, year by year",
+      "caption": "71,553 Colombian laws from 1864 to 2019, stacked by year of issue. One dot is 6 laws.",
+      "unit": "1 dot = 6 laws",
+      "source": "SUIN-Juriscol, via legalize-co",
+      "anchor": "#legalize-co",
+      "count": 11990,
+      "aspect": 3.0495,
+      "view": [
+        0.0,
+        0.0,
+        1.0,
+        0.3279
+      ],
+      "palette": [
+        "#3a3fae",
+        "#9a9ddc",
+        "#a3216e",
+        "#c8c8bf"
+      ],
+      "legend": [
+        "Laws",
+        "Decrees",
+        "Legislative acts",
+        "Other"
+      ]
+    },
+    {
+      "id": "world",
+      "title": "The world's regimes in 2025",
+      "caption": "One cloud per country, 171 in all. 84 are democracies, electoral or liberal.",
+      "unit": "1 cloud = 1 country",
+      "source": "V-Dem Regimes of the World, via How Far Is Too Far?",
+      "anchor": "#how-far-is-too-far",
+      "count": 12141,
+      "aspect": 1.7717,
+      "view": [
+        0.0,
+        0.0,
+        1.0,
+        0.5644
+      ],
+      "palette": [
+        "#6b1446",
+        "#d77fb0",
+        "#7fbcc4",
+        "#0b6a75"
+      ],
+      "legend": [
+        "Closed autocracy",
+        "Electoral autocracy",
+        "Electoral democracy",
+        "Liberal democracy"
+      ]
+    },
+    {
+      "id": "listening",
+      "title": "Five years of my listening",
+      "caption": "2,442 hours of my Spotify history, May 2021 to November 2026, as a stream. One dot is 12 minutes.",
+      "unit": "1 dot = 12 minutes",
+      "source": "My extended streaming history, via Five years listening",
+      "anchor": "#spotify-story",
+      "count": 12206,
+      "aspect": 2.5385,
+      "view": [
+        0.0,
+        0.0,
+        1.0,
+        0.3939
+      ],
+      "palette": [
+        "#6d3bb8",
+        "#1b5fa6",
+        "#0b6a75",
+        "#56701a",
+        "#8f5800",
+        "#a3216e",
+        "#3a3fae",
+        "#c8c8bf"
+      ],
+      "legend": [
+        "Canserbero",
+        "Claptone",
+        "Silvestre Dangond",
+        "Slipknot",
+        "Diomedes Diaz",
+        "Amelie Lens",
+        "Fred again..",
+        "Everyone else"
+      ]
+    }
+  ]
+}
