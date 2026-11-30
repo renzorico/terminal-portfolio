@@ -30,3 +30,13 @@ uploads/
 *.pem
 *.key
 credentials.json
+
+# Impeccable working files (keep surfaces/ and design.json)
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/build/
+.impeccable/config.local.json
+
+# Local Claude settings
+.claude/settings.local.json

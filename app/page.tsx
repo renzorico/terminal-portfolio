@@ -1,85 +1,64 @@
-import TerminalHeader from "./components/terminal-header";
-import Hero from "./components/hero";
-import RecruiterBrief from "./components/recruiter-brief";
-import Capabilities from "./components/capabilities";
-import { Exhibits, Lab, About, Contact } from "./components/sections";
+import { getProjects } from "@/lib/content";
+import { PROFILE } from "@/lib/profile";
+import { formatDate, toSheets } from "@/lib/sheets";
 
-const sectionStyle: React.CSSProperties = {
-  maxWidth: 1100,
-  margin: "0 auto",
-  padding: "72px 24px",
-};
-
-const dividerStyle: React.CSSProperties = {
-  borderTop: "1px solid var(--bg-3)",
-};
+import CoverSheet from "./components/cover-sheet";
+import DrawingSchedule from "./components/drawing-schedule";
+import NotesSheet from "./components/notes-sheet";
+import ProjectSheet from "./components/project-sheet";
 
 export default function Home() {
+  // Static page: "today" is the build date, and the site rebuilds on every merged update.
+  // PORTFOLIO_TODAY (YYYY-MM-DD) pins it for previews and visual checks of revision marks.
+  const today = process.env.PORTFOLIO_TODAY
+    ? new Date(`${process.env.PORTFOLIO_TODAY}T00:00:00Z`)
+    : new Date();
+  const sheets = toSheets(getProjects(), today);
+  const featured = sheets.filter((sheet) => sheet.project.tier === "featured");
+  const standard = sheets.filter((sheet) => sheet.project.tier === "standard");
+  const archived = sheets.filter((sheet) => sheet.project.tier === "archive");
+  const issuedOn = formatDate(today.toISOString().slice(0, 10));
+
   return (
     <>
-      <div className="scanlines" />
-      <TerminalHeader />
-      <main>
-        <section id="lobby" style={sectionStyle}>
-          <Hero />
-        </section>
-        <section id="brief" style={{ ...sectionStyle, ...dividerStyle }}>
-          <div style={{ marginBottom: 40 }}>
-            <div style={{ fontSize: 11, color: "var(--fg-2)", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 10, fontFamily: "var(--font-mono)" }}>
-              $ cat brief.txt
-            </div>
-            <RecruiterBrief />
-          </div>
-        </section>
-        <section id="about" style={{ ...sectionStyle, ...dividerStyle }}>
-          <About />
-        </section>
-        <section id="capabilities" style={{ ...sectionStyle, ...dividerStyle }}>
-          <div>
-            <div style={{ fontSize: 11, color: "var(--fg-2)", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 10, fontFamily: "var(--font-mono)" }}>
-              $ cat capabilities.md
-            </div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.6rem, 4vw, 2.2rem)", fontWeight: 600, color: "var(--fg-0)", marginBottom: 36, lineHeight: 1.2 }}>
-              Capabilities
-            </div>
-            <Capabilities />
-          </div>
-        </section>
-        <section id="exhibits" style={{ ...sectionStyle, ...dividerStyle }}>
-          <Exhibits />
-        </section>
-        <section id="lab" style={{ ...sectionStyle, ...dividerStyle }}>
-          <Lab />
-        </section>
-        <section id="contact" style={{ ...sectionStyle, ...dividerStyle }}>
-          <Contact />
-        </section>
+      <a className="visually-hidden" href="#main">
+        Skip to content
+      </a>
+      <header className="strip">
+        <a className="strip__name" href="#index">
+          {PROFILE.name}
+        </a>
+        <nav className="strip__nav" aria-label="Sections">
+          <a className="strip__section-link" href="#index">
+            Index
+          </a>
+          {standard.length > 0 && (
+            <a className="strip__section-link" href="#schedule">
+              More projects
+            </a>
+          )}
+          <a className="strip__section-link" href="#notes">
+            About
+          </a>
+          <a className="button button--solid" href={`mailto:${PROFILE.email}`}>
+            Email me
+          </a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <CoverSheet sheets={sheets} issuedOn={issuedOn} />
+        {featured.map((sheet) => (
+          <ProjectSheet key={sheet.project.slug} sheet={sheet} />
+        ))}
+        <DrawingSchedule sheets={standard} />
+        <NotesSheet archived={archived} />
       </main>
-      <footer
-        style={{
-          textAlign: "center",
-          padding: "40px 24px",
-          fontSize: 11,
-          color: "var(--fg-2)",
-          borderTop: "1px solid var(--bg-3)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 12,
-        }}
-      >
-        <div style={{ display: "flex", gap: 20, fontSize: 12 }}>
-          <a href="https://github.com/renzorico" target="_blank" rel="noopener noreferrer" style={{ color: "var(--fg-1)", textDecoration: "none" }}>
-            github
-          </a>
-          <a href="https://linkedin.com/in/renzorico" target="_blank" rel="noopener noreferrer" style={{ color: "var(--fg-1)", textDecoration: "none" }}>
-            linkedin
-          </a>
-          <a href="mailto:renzorico10@gmail.com" style={{ color: "var(--fg-1)", textDecoration: "none" }}>
-            email
-          </a>
-        </div>
-        <div style={{ color: "var(--fg-3)" }}>renzorico · 2026</div>
+
+      <footer className="footer">
+        <span>
+          {PROFILE.name} · {PROFILE.location}
+        </span>
       </footer>
     </>
   );

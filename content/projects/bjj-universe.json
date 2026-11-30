@@ -1,0 +1,28 @@
+{
+  "slug": "bjj-universe",
+  "title": "BJJ universe",
+  "tier": "standard",
+  "category": "analysis",
+  "order": 4,
+  "summary": "Network graph of ADCC grappling matches: athletes as nodes, wins as edges, for exploring rivalries and clusters.",
+  "role": "Sole builder — data processing, graph architecture, deployment",
+  "problem": "Brazilian Jiu-Jitsu competition data contains rich relationship structure — athletes, matches, eras, and rivalries — but it is rarely presented as a network people can explore.",
+  "data": "ADCC historical match data · processed graph-ready datasets · athlete and match relationships",
+  "approach": "Built a graph-first exploration platform for grappling competition networks. Athletes become nodes, matches become directed winner-to-loser edges, and the interface is designed as a living atlas for rivalries, bridges, and clusters.",
+  "challenge": "The product needed a clean foundation before chasing visual spectacle, so the work focused on strict typing, reproducible data processing, graph-ready structures, and a UI that could grow into a serious analytics tool.",
+  "result": "A deployed interactive BJJ graph experience backed by processed ADCC data, with a production-grade frontend foundation and a clear path toward deeper competition analytics.",
+  "metrics": [],
+  "stack": [
+    "typescript",
+    "react",
+    "sigma.js",
+    "graph-analysis"
+  ],
+  "links": {
+    "live": "https://renzorico.github.io/bjj-universe/",
+    "repo": "https://github.com/renzorico/bjj-universe"
+  },
+  "status": "live",
+  "updatedAt": "2026-04-05",
+  "source": "manual"
+}

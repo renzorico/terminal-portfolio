@@ -1,0 +1,67 @@
+import { z } from "zod";
+
+/**
+ * Single source of truth for a portfolio project entry.
+ *
+ * Shared by the site (renders entries) and the curator agent (writes entries),
+ * so anything the agent produces is validated against the same contract the
+ * site relies on. Presentation (colors, layout) is deliberately not part of
+ * the schema: the agent decides content and tier, the site decides look.
+ */
+
+export const PROJECT_TIERS = ["featured", "standard", "archive"] as const;
+
+export const PROJECT_CATEGORIES = [
+  "ai-systems",
+  "ml",
+  "analysis",
+  "data-engineering",
+  "product",
+] as const;
+
+export const PROJECT_STATUSES = ["live", "maintained", "archived"] as const;
+
+export const ENTRY_SOURCES = ["manual", "agent"] as const;
+
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+const MetricSchema = z.object({
+  label: z.string().min(1),
+  value: z.string().min(1),
+  /** Where the number comes from (README section, eval file, dashboard). Required so claims stay auditable. */
+  source: z.string().min(1),
+});
+
+export const ProjectSchema = z
+  .object({
+    slug: z.string().regex(SLUG_PATTERN, "slug must be kebab-case"),
+    title: z.string().min(1),
+    tier: z.enum(PROJECT_TIERS),
+    category: z.enum(PROJECT_CATEGORIES),
+    /** Sort key within a tier; lower comes first. */
+    order: z.number().int().nonnegative(),
+    summary: z.string().min(1).max(160),
+    role: z.string().min(1),
+    problem: z.string().min(1),
+    data: z.string().min(1),
+    approach: z.string().min(1),
+    challenge: z.string().min(1),
+    result: z.string().min(1),
+    metrics: z.array(MetricSchema).default([]),
+    stack: z.array(z.string().min(1)).min(1).max(8),
+    links: z
+      .object({
+        live: z.string().url().optional(),
+        repo: z.string().url().optional(),
+      })
+      .refine((links) => links.live ?? links.repo, "at least one link is required"),
+    status: z.enum(PROJECT_STATUSES),
+    updatedAt: z.string().regex(ISO_DATE_PATTERN, "updatedAt must be YYYY-MM-DD"),
+    source: z.enum(ENTRY_SOURCES),
+  })
+  .strict();
+
+export type Project = z.infer<typeof ProjectSchema>;
+export type ProjectTier = (typeof PROJECT_TIERS)[number];
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
