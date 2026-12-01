@@ -1,0 +1,46 @@
+{
+  "slug": "portfolio-curator",
+  "title": "portfolio-curator",
+  "tier": "standard",
+  "category": "ai-systems",
+  "order": 6,
+  "summary": "A local multi-agent pipeline that reviews GitHub repos weekly and proposes portfolio updates as a PR using LangGraph and Ollama.",
+  "role": "Sole builder",
+  "problem": "The project aims to automatically review GitHub repos and propose portfolio updates as a PR.",
+  "data": "The system uses GitHub API to fetch repo data and LangGraph to manage the pipeline.",
+  "approach": "The system uses a LangGraph `StateGraph` to orchestrate a multi-agent pipeline with different roles, handling each repo before moving to the next stage.",
+  "challenge": "The system must ensure no tokens leak, prevent prompt injection in READMEs, and restrict subprocesses to fixed argv lists.",
+  "result": "The system proposes portfolio updates as a PR, ensuring all claims and metrics are verified and no harmful code is executed.",
+  "metrics": [
+    {
+      "label": "Number of repos considered in the last 7 days",
+      "value": "7 days",
+      "source": "https://github.com/renzorico/portfolio-curator/blob/3fa855dd4277355a8c12926b18d1049aa9d7367a/README.md#L30"
+    },
+    {
+      "label": "Number of tiers determined by the Judge node",
+      "value": "4",
+      "source": "https://github.com/renzorico/portfolio-curator/blob/3fa855dd4277355a8c12926b18d1049aa9d7367a/README.md#L32"
+    }
+  ],
+  "drawing": {
+    "pen": "teal",
+    "motif": "commit-graph"
+  },
+  "stack": [
+    "python",
+    "shell",
+    "javascript",
+    "langgraph",
+    "ollama",
+    "github api",
+    "npm",
+    "uv"
+  ],
+  "links": {
+    "repo": "https://github.com/renzorico/portfolio-curator"
+  },
+  "status": "maintained",
+  "updatedAt": "2026-12-01",
+  "source": "agent"
+}
