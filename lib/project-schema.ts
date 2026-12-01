@@ -68,13 +68,14 @@ export const ProjectSchema = z
     category: z.enum(PROJECT_CATEGORIES),
     /** Sort key within a tier; lower comes first. */
     order: z.number().int().nonnegative(),
-    summary: z.string().min(1).max(160),
-    role: z.string().min(1),
-    problem: z.string().min(1),
-    data: z.string().min(1),
-    approach: z.string().min(1),
-    challenge: z.string().min(1),
-    result: z.string().min(1),
+    // Length caps keep every sheet scannable in seconds; the curator agent has to write to them too.
+    summary: z.string().min(1).max(120),
+    role: z.string().min(1).max(90),
+    problem: z.string().min(1).max(140),
+    data: z.string().min(1).max(140),
+    approach: z.string().min(1).max(180),
+    challenge: z.string().min(1).max(140),
+    result: z.string().min(1).max(160),
     metrics: z.array(MetricSchema).default([]),
     /** Sheet personality. Optional: missing entries fall back to a default per category. */
     drawing: z

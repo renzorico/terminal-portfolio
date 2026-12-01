@@ -760,63 +760,66 @@ html {
   text-wrap: pretty;
 }
 
+/* Keynotes read as a drawing legend: number and term on the left, one short note on the right. */
 .keynotes {
   list-style: none;
   counter-reset: keynote;
-  margin-top: var(--space-7);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-7);
-  max-width: 1040px;
+  margin-top: var(--space-6);
+  max-width: 880px;
+  border-top: 2px solid var(--ink);
 }
 
 .keynote {
   counter-increment: keynote;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-columns: 28px 128px minmax(0, 1fr);
   column-gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
 .keynote::before {
   content: counter(keynote);
-  grid-row: span 2;
+  align-self: start;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
 }
 
 .keynote__term {
+  font-size: 15px;
   font-weight: 700;
-  font-size: 16px;
 }
 
 .keynote__text {
-  margin-top: 2px;
-  max-width: 62ch;
   color: var(--ink);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .keynote--result {
-  grid-column: 1 / -1;
+  border-bottom: 2px solid var(--ink);
 }
 
 .keynote--result .keynote__text {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
-  max-width: 70ch;
 }
 
 @media (max-width: 760px) {
-  .keynotes {
-    grid-template-columns: minmax(0, 1fr);
+  .keynote {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .keynote__text {
+    grid-column: 2;
   }
 }
 
@@ -1277,4 +1280,15 @@ html {
   text-align: justify;
   hyphens: auto;
   text-wrap: wrap;
+}
+
+/* Narrow columns justify badly (rivers of space), so phones set running text ragged-right. */
+@media (max-width: 640px) {
+  .cover__intro p,
+  .keynote__text,
+  .notes li,
+  .dots__text,
+  .hero__text {
+    text-align: left;
+  }
 }
