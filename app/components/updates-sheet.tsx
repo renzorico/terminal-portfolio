@@ -22,6 +22,11 @@ const SCORE_MAX = 10;
 const PERCENT = new Intl.NumberFormat("en-GB", { style: "percent", maximumFractionDigits: 1 });
 const TIER_ORDER = ["featured", "standard", "archive", "skip"];
 
+/** A 0-1 ratio as a percentage, or "n/a" when the curator could not define it. */
+function ratio(value: number | null): string {
+  return value === null ? "n/a" : PERCENT.format(value);
+}
+
 function minutes(seconds: number): string {
   return seconds < 90 ? `${Math.round(seconds)} s` : `${Math.round(seconds / 60)} min`;
 }
@@ -143,28 +148,31 @@ function ConfusionDots({ evaluation }: { evaluation: CuratorEval }) {
 
 function Evals({ evaluation }: { evaluation: CuratorEval }) {
   const featured = evaluation.tiers.perTier.featured;
-  const found = Math.round(featured.recall * featured.support);
+  const found =
+    featured && featured.recall !== null && featured.support > 0 ? Math.round(featured.recall * featured.support) : null;
   return (
     <div className="evals">
       <h3 className="updates__subtitle">Is it any good? Measured against {evaluation.labelSet.labelled} repos I labelled by hand</h3>
       <dl className="evals__numbers">
         <div>
           <dt>Exact tier</dt>
-          <dd>{PERCENT.format(evaluation.tiers.accuracy)}</dd>
+          <dd>{ratio(evaluation.tiers.accuracy)}</dd>
         </div>
         <div>
           <dt>Within one tier</dt>
-          <dd>{PERCENT.format(evaluation.tiers.withinOneTier)}</dd>
+          <dd>{ratio(evaluation.tiers.withinOneTier)}</dd>
         </div>
         <div>
           <dt>Claims the fact-checker threw out</dt>
-          <dd>{PERCENT.format(evaluation.claims.unsupportedClaimRate)}</dd>
+          <dd>{ratio(evaluation.claims.unsupportedClaimRate)}</dd>
         </div>
       </dl>
-      <p className="updates__note">
-        The weak spot: it found {found} of the {featured.support} repos I&apos;d feature. The judge wants proof a
-        project shipped, and most READMEs don&apos;t say so. That&apos;s the next fix, and this page will show it.
-      </p>
+      {found !== null && featured && (
+        <p className="updates__note">
+          The number to watch: it found {found} of the {featured.support} repos I&apos;d feature. Every week it is
+          scored again against the same hand labels, so this page shows whether the judge is getting better.
+        </p>
+      )}
       <ConfusionDots evaluation={evaluation} />
       <table className="tier-scores">
         <thead>
@@ -178,8 +186,8 @@ function Evals({ evaluation }: { evaluation: CuratorEval }) {
           {TIER_ORDER.filter((tier) => evaluation.tiers.perTier[tier]).map((tier) => (
             <tr key={tier}>
               <th scope="row">{tier}</th>
-              <td>{PERCENT.format(evaluation.tiers.perTier[tier].precision)}</td>
-              <td>{PERCENT.format(evaluation.tiers.perTier[tier].recall)}</td>
+              <td>{ratio(evaluation.tiers.perTier[tier].precision)}</td>
+              <td>{ratio(evaluation.tiers.perTier[tier].recall)}</td>
             </tr>
           ))}
         </tbody>
@@ -262,7 +270,7 @@ export default function UpdatesSheet({ runs, evaluation }: { runs: CuratorRun[];
                 <TitleValue>
                   {formatDate(latest.runDate)}. {latest.totals.modelCalls} model calls,{" "}
                   {(latest.totals.promptTokens + latest.totals.completionTokens).toLocaleString("en-GB")} tokens,{" "}
-                  {latest.errors} errors. Build {latest.build.ok ? "passed" : "failed"}.
+                  {latest.errors} errors. Build {latest.build === null ? "not run" : latest.build.ok ? "passed" : "failed"}.
                 </TitleValue>
               </TitleCell>
             )}
