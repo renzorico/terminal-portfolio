@@ -1,23 +1,28 @@
 {
   "slug": "legalize-co",
   "title": "legalize-co",
-  "tier": "standard",
+  "tier": "featured",
   "category": "data-engineering",
   "order": 2,
   "summary": "ETL pipeline that turns Colombian legislation into versioned Markdown in git: every law a file, every reform a commit.",
-  "role": "Sole builder — ETL pipeline, schema design, open-source corpus",
+  "role": "ETL pipeline, schema design, open-source corpus",
   "problem": "Colombian legislation is hard to query, version, and build on as data, even though the legal corpus is public and structurally important for civic tooling.",
-  "data": "SUIN-Juriscol legislation records · laws, decrees, resolutions, and legislative acts · 1887 to present",
+  "data": "SUIN-Juriscol, the Colombian Ministry of Justice's legislation system · laws, decrees and legislative acts · 1864 to present",
   "approach": "Built a pipeline that fetches Colombian legislation from SUIN-Juriscol and stores each law as versioned Markdown in git, turning legal text into a browsable, structured, legislation-as-code repository.",
   "challenge": "Source-system constraints made corpus discovery and retrieval messy: the SOAP search endpoint returns invalid XML, and the source TLS chain is broken locally, so the pipeline had to work around unreliable infrastructure.",
-  "result": "A growing open-source corpus of Colombian legislation in Markdown, versioned in git, with 71,500 laws committed in the current repository state.",
+  "result": "71,558 Colombian laws as Markdown in git. The prototype became the Colombia module of the open-source Legalize project, which publishes legislation for many countries as git repositories.",
   "metrics": [
     {
-      "label": "laws committed as Markdown",
-      "value": "71,500+",
-      "source": "legalize-co repo, 71,559 .md files on 2026-11-30"
+      "label": "laws versioned in git",
+      "value": "71,558",
+      "source": "legalize-co README"
     }
   ],
+  "drawing": {
+    "pen": "indigo",
+    "motif": "commit-graph",
+    "scene": "laws"
+  },
   "stack": [
     "python",
     "data-pipelines",
@@ -28,6 +33,6 @@
     "repo": "https://github.com/renzorico/legalize-co"
   },
   "status": "maintained",
-  "updatedAt": "2026-04-23",
+  "updatedAt": "2026-11-30",
   "source": "manual"
 }

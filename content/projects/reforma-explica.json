@@ -1,0 +1,48 @@
+{
+  "slug": "reforma-explica",
+  "title": "Vigente (reforma-explica)",
+  "tier": "featured",
+  "category": "ai-systems",
+  "order": 6,
+  "summary": "Local-first AI pipeline that explains what changed in a Colombian law, and why it matters, in plain Spanish.",
+  "role": "Extraction, local LLM pipeline, evaluation, quality gate",
+  "problem": "Law reforms are published as dense legal text, so citizens rarely see what actually changed in an article.",
+  "data": "Reform history from legalize-co: each law a Markdown file, each reform a git commit with its official date",
+  "approach": "Walks a law's reform commits, diffs it article by article, and asks a local model through Ollama for a structured explanation. An LLM judge scores each explanation for fidelity, completeness and clarity, and a quality gate fails the run if scores drop.",
+  "challenge": "Git's line diff is too noisy for legal text, so changes had to be isolated at the article level, and malformed model output had to be retried rather than published.",
+  "result": "255 reformed articles across 5 laws explained with 0 failures, each shown next to the official before and after text so it can be checked.",
+  "metrics": [
+    {
+      "label": "articles explained",
+      "value": "255",
+      "source": "reforma-explica README, full run"
+    },
+    {
+      "label": "laws covered",
+      "value": "5",
+      "source": "reforma-explica README, full run"
+    },
+    {
+      "label": "failed explanations",
+      "value": "0",
+      "source": "reforma-explica README, full run"
+    }
+  ],
+  "drawing": {
+    "pen": "green",
+    "motif": "diff"
+  },
+  "stack": [
+    "python",
+    "ollama",
+    "local-llms",
+    "llm-as-judge",
+    "git"
+  ],
+  "links": {
+    "repo": "https://github.com/renzorico/reforma-explica"
+  },
+  "status": "maintained",
+  "updatedAt": "2026-08-31",
+  "source": "manual"
+}

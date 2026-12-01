@@ -40,3 +40,13 @@ Projects updated in the last 14 days get a red revision cloud; the newest entry 
 
 - `PRODUCT.md`: audience, positioning and product constraints
 - `DESIGN.md`: the visual system
+
+## Cover hero data
+
+The dots on the cover are real records from the project repos. Rebuild them after a project's data changes (needs the GitHub CLI, logged in, because one source repo is private):
+
+```bash
+python3 scripts/build_hero_scenes.py
+```
+
+It writes one binary per scene plus `manifest.json` to `public/hero/`.

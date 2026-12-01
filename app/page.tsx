@@ -3,6 +3,7 @@ import { PROFILE } from "@/lib/profile";
 import { formatDate, toSheets } from "@/lib/sheets";
 
 import CoverSheet from "./components/cover-sheet";
+import IndexSheet from "./components/index-sheet";
 import DrawingSchedule from "./components/drawing-schedule";
 import NotesSheet from "./components/notes-sheet";
 import ProjectSheet from "./components/project-sheet";
@@ -25,7 +26,7 @@ export default function Home() {
         Skip to content
       </a>
       <header className="strip">
-        <a className="strip__name" href="#index">
+        <a className="strip__name" href="#about">
           {PROFILE.name}
         </a>
         <nav className="strip__nav" aria-label="Sections">
@@ -38,7 +39,7 @@ export default function Home() {
             </a>
           )}
           <a className="strip__section-link" href="#notes">
-            About
+            Notes
           </a>
           <a className="button button--solid" href={`mailto:${PROFILE.email}`}>
             Email me
@@ -47,7 +48,8 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <CoverSheet sheets={sheets} issuedOn={issuedOn} />
+        <CoverSheet />
+        <IndexSheet sheets={sheets} issuedOn={issuedOn} />
         {featured.map((sheet) => (
           <ProjectSheet key={sheet.project.slug} sheet={sheet} />
         ))}

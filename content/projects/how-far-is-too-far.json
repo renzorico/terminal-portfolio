@@ -1,0 +1,44 @@
+{
+  "slug": "how-far-is-too-far",
+  "title": "How Far Is Too Far?",
+  "tier": "featured",
+  "category": "analysis",
+  "order": 4,
+  "summary": "How Democracies Die, country by country: a time-lapse world map of ruling parties hostile to democratic rules, 1970 to 2025.",
+  "role": "Data pipeline, validation, interactive map",
+  "problem": "Democratic backsliding is usually told one country at a time. Expert survey data can show it across the world and across decades, but it is spread over many sources.",
+  "data": "V-Dem v16 · V-Party v2 · CShapes 2.0 · ParlGov cabinets · Party Facts ID links · CHES and Global Party Survey expert ratings",
+  "approach": "A Python pipeline joins party, cabinet and border data year by year, then a validation step checks the joins before the site reads the output. The site adds three country stories (Hungary, Venezuela, Poland) and an explorer with polarization and left-right layers.",
+  "challenge": "Linking parties, cabinets and borders across sources that change definitions over time, and labelling every proxy and gap instead of hiding it.",
+  "result": "A live world map from 1970 to 2025 with documented gaps, provisional years marked, and a second-reviewer process for recent government data.",
+  "metrics": [
+    {
+      "label": "pipeline validation checks",
+      "value": "54",
+      "source": "how-far-is-too-far README"
+    },
+    {
+      "label": "V-Dem country-years available",
+      "value": "9,528",
+      "source": "how-far-is-too-far README"
+    }
+  ],
+  "drawing": {
+    "pen": "teal",
+    "motif": "dot-map",
+    "scene": "world"
+  },
+  "stack": [
+    "python",
+    "geospatial-data",
+    "data-validation",
+    "typescript",
+    "vite"
+  ],
+  "links": {
+    "live": "https://howfaristoofar.vercel.app"
+  },
+  "status": "live",
+  "updatedAt": "2026-11-08",
+  "source": "manual"
+}

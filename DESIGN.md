@@ -160,6 +160,11 @@ A drafting palette: warm-neutral paper, near-black ink, one softer graphite for 
 
 **The One Ink Rule.** Divisions, frames, tables and buttons share one ink. Hierarchy comes from rule weight (2px vs 1px) and type weight, never from extra greys or tints. The single exception is the 8% ink wash on filter hover.
 
+**The Pen Rule.** Each featured sheet is drawn with one colored pen (`--pen`, set from the entry's `drawing.pen`, see `lib/drawing.ts`). The pen colors that sheet's schematic detail, keynote circles, measurement values, sheet number, inner frame and drawing-title rule (5px pen over a 1px ink hairline under the title), plus a 10px swatch beside the sheet number in the drawing index. The drawing field is washed with 7% of the pen, like colored drafting stock, while the title block stays white paper. The outer frame, body text and buttons stay in ink. This is the one sanctioned exception to the Flat Sheet Rule's ban on tinted panels. Every pen keeps at least 5:1 contrast on paper, and no pen sits near revision red.
+
+### Schematic details
+Each featured sheet carries one drawing between the summary and the keynotes: an authored SVG motif (`distribution`, `commit-graph`, `dot-map`, `diff`, `block-plan`, `corpus`, `ballot`, `timeline`) drawn in the pen, with ink baselines. Shapes are seeded from the slug, so two sheets sharing a motif differ. A split-circle detail callout (detail 1 over the sheet number), the motif title and "Schematic, not to scale" caption it. The drawings carry no numbers: they are illustrations, never data. Where scroll-driven animations are supported, the drawing is plotted left to right as it scrolls into view (clip-path wipe; static under reduced motion). At 640px and below it keeps a 132px height and crops its sides (`preserveAspectRatio` slice; ballot anchors right). Entries without a `drawing` fall back to a default per category.
+
 ## Typography
 
 **Display Font:** Archivo (variable, `wdth` axis loaded via next/font), with Helvetica Neue, Arial, sans-serif fallback.
@@ -232,7 +237,14 @@ Square ink blocks set in bold lettering.
 - **Header strip:** sticky, paper ground, 1px bottom rule. The name is bold on the left. On the right: plain 15px section links that underline on hover, then a solid "Email me" button. Below 760px only the name and the button remain.
 - **Links:** inherit ink color, 1px underline at 0.2em offset. Table and title-block links are undecorated and underline on hover.
 
+### Cover and the dot hero (signature)
+A-001 is about Renzo, in his own words. Behind the whole top of the cover sits one canvas with 12,500 dots. They start scattered, draw an axonometric house (architecture), then rearrange into real data from the projects, each scene saying what one dot is: Barcelona's 145,397 street trees (1 dot ≈ 12 trees, by planting year), 11,737 Airbnb listings (1 dot = 1 listing, by minimum-stay band), 71,553 Colombian laws stacked by year (1 dot = 6 laws), 171 countries as hex clouds by 2025 regime, and 2,442 listening hours as a stream (1 dot = 12 minutes). Dots stream across the sheet, behind the words, and settle in the frame on the right; the cursor clears a round hole through them. Scenes autoplay every 6.5s while on screen (a progress rule under the active scene), and clicking one stops autoplay. Under reduced motion scenes switch instantly with no autoplay or cursor effect. Data comes from `scripts/build_hero_scenes.py`, which reads each project repo and writes compact binaries to `public/hero/` (about 60 KB per scene). The career path (Architecture, BIM, Data, Data science) follows as a four-column list.
+
+### Real-data charts
+A featured entry with a `chart` (columns, bars or line; every chart names its source, like a metric) shows that chart instead of its schematic motif. Highlighted points are full pen and carry their value; the rest are pen at 38% on paper. The chart lays out at its real pixel width (ResizeObserver), so labels stay 13 to 15px on phones; bars move their labels above the bar when they would take over 42% of the width, and adjacent highlights on crowded columns join into one label ("31–32"). Pointer or arrow keys read any value in an ink tooltip. Marks grow in (columns from the baseline, bars from the left, the line draws itself) when a chart below the fold scrolls into view; charts already on screen, no-JS renders and reduced motion are simply drawn. Each chart also renders a visually hidden data table.
+
 ### Drawing Index
+Moved to its own sheet, A-002, with the revision table in its side column.
 The cover sheet's table of contents. Columns: Sheet, Drawing, Discipline, Status, under a 2px ink head rule. Each row has a 1px ink rule, the sheet number in bold, and the title as a link to that sheet's anchor. Discipline and status are in graphite. Archive-tier entries are left out.
 
 ### Revision Mark (signature)

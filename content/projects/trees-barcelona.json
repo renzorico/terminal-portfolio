@@ -1,0 +1,39 @@
+{
+  "slug": "trees-barcelona",
+  "title": "Barcelona plantings",
+  "tier": "standard",
+  "category": "analysis",
+  "order": 3,
+  "summary": "Animated 3D map of every Barcelona street tree with a planting date, dropping in as it was planted, 2007 to 2026.",
+  "role": "Data prep, 3D map, animation",
+  "problem": "Made for the #30DayMapChallenge (day 1: points): show how the city's street trees arrived, year by year.",
+  "data": "Open Data BCN street trees (145,397 trees, 32,130 with a planting date) · Mapzen terrain tiles · OpenStreetMap landmarks",
+  "approach": "A Python prep step builds the tree, terrain and context files once; the page is MapLibre and deck.gl with no build step, and trees drop in by planting date.",
+  "challenge": "Only 22% of trees have a planting date. Those are the ones animated; the rest stay as faint street context, and the page says so.",
+  "result": "A live 3D map you can play, filter by neighbourhood and record (add ?film for a controls-free camera move).",
+  "metrics": [
+    {
+      "label": "street trees mapped",
+      "value": "145,397",
+      "source": "trees-barcelona README"
+    },
+    {
+      "label": "with a planting date",
+      "value": "22%",
+      "source": "trees-barcelona README (32,130 of 145,397)"
+    }
+  ],
+  "stack": [
+    "python",
+    "maplibre",
+    "deck.gl",
+    "open-data"
+  ],
+  "links": {
+    "live": "https://renzorico.github.io/trees-barcelona/",
+    "repo": "https://github.com/renzorico/trees-barcelona"
+  },
+  "status": "live",
+  "updatedAt": "2026-11-05",
+  "source": "manual"
+}

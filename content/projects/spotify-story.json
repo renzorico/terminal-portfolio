@@ -1,0 +1,32 @@
+{
+  "slug": "spotify-story",
+  "title": "Five years listening",
+  "tier": "featured",
+  "category": "analysis",
+  "order": 9,
+  "summary": "A scroll story of my own Spotify listening history, 2021 to 2026, built locally so no raw data leaves my laptop.",
+  "role": "Data pipeline, analysis, scroll story",
+  "problem": "Spotify's yearly recap shows one year at a time and hides the method. Five years of my own history could show longer patterns.",
+  "data": "My extended Spotify streaming history (2021 to 2026), requested from Spotify",
+  "approach": "Built the analysis on DuckDB on my laptop. Only aggregates go into the published site; the raw listening data is never committed.",
+  "challenge": "Telling a personal data story in public without publishing the personal data itself.",
+  "result": "A live scroll story of five years of listening, published as a static site.",
+  "metrics": [],
+  "drawing": {
+    "pen": "violet",
+    "motif": "timeline",
+    "scene": "listening"
+  },
+  "stack": [
+    "python",
+    "duckdb",
+    "javascript",
+    "data-storytelling"
+  ],
+  "links": {
+    "live": "https://spotify-story-nine.vercel.app/"
+  },
+  "status": "live",
+  "updatedAt": "2026-11-08",
+  "source": "manual"
+}
