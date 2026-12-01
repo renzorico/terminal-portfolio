@@ -1,4 +1,5 @@
 import { getProjects } from "@/lib/content";
+import { getLatestEval, getRuns } from "@/lib/curator";
 import { PROFILE } from "@/lib/profile";
 import { formatDate, toSheets } from "@/lib/sheets";
 
@@ -7,6 +8,7 @@ import IndexSheet from "./components/index-sheet";
 import DrawingSchedule from "./components/drawing-schedule";
 import NotesSheet from "./components/notes-sheet";
 import ProjectSheet from "./components/project-sheet";
+import UpdatesSheet from "./components/updates-sheet";
 
 export default function Home() {
   // Static page: "today" is the build date, and the site rebuilds on every merged update.
@@ -33,6 +35,9 @@ export default function Home() {
           <a className="strip__section-link" href="#index">
             Index
           </a>
+          <a className="strip__section-link" href="#updates">
+            How it updates
+          </a>
           {standard.length > 0 && (
             <a className="strip__section-link" href="#schedule">
               More projects
@@ -49,6 +54,7 @@ export default function Home() {
 
       <main id="main">
         <CoverSheet />
+        <UpdatesSheet runs={getRuns()} evaluation={getLatestEval()} />
         <IndexSheet sheets={sheets} issuedOn={issuedOn} />
         {featured.map((sheet) => (
           <ProjectSheet key={sheet.project.slug} sheet={sheet} />

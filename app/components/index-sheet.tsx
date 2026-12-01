@@ -6,7 +6,7 @@ import { DISCIPLINES, STATUS_LABELS, formatDate, type Sheet } from "@/lib/sheets
 import RevisionMark, { RevisionNote } from "./revision-mark";
 import { SheetNumberCell, TitleBlock, TitleCell, TitleValue } from "./title-block";
 
-export const INDEX_SHEET_NUMBER = "A-002";
+export const INDEX_SHEET_NUMBER = "A-003";
 const REVISION_TABLE_ROWS = 3;
 
 /** The latest updates, newest first, as a drawing revision table. */

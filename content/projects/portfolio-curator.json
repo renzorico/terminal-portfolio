@@ -1,26 +1,26 @@
 {
   "slug": "portfolio-curator",
-  "title": "portfolio-curator",
+  "title": "Portfolio curator",
   "tier": "standard",
   "category": "ai-systems",
   "order": 6,
-  "summary": "A local multi-agent pipeline that reviews GitHub repos weekly and proposes portfolio updates as a PR using LangGraph and Ollama.",
-  "role": "Sole builder",
-  "problem": "The project aims to automatically review GitHub repos and propose portfolio updates as a PR.",
-  "data": "The system uses GitHub API to fetch repo data and LangGraph to manage the pipeline.",
-  "approach": "The system uses a LangGraph `StateGraph` to orchestrate a multi-agent pipeline with different roles, handling each repo before moving to the next stage.",
-  "challenge": "The system must ensure no tokens leak, prevent prompt injection in READMEs, and restrict subprocesses to fixed argv lists.",
-  "result": "The system proposes portfolio updates as a PR, ensuring all claims and metrics are verified and no harmful code is executed.",
+  "summary": "Local AI agents that review my GitHub every week and propose updates to this site as a pull request.",
+  "role": "Design, agent graph, evals",
+  "problem": "Keeping a portfolio current by hand never happens. I wanted the site to update itself, with me only reviewing.",
+  "data": "My GitHub repos through the GitHub API · 40 repos I labelled by hand for the evals",
+  "approach": "A LangGraph pipeline on local Ollama models: scout, analyst, judge, writer, fact-checker, publisher. Every claim has to quote its source line.",
+  "challenge": "Models invent things. The fact-checker threw out 19.2% of the analyst's claims in the evals, and failing drafts are dropped.",
+  "result": "It runs every Monday and opens a pull request I merge. The sheet near the top of this page shows its latest run and evals.",
   "metrics": [
     {
-      "label": "Number of repos considered in the last 7 days",
-      "value": "7 days",
-      "source": "https://github.com/renzorico/portfolio-curator/blob/3fa855dd4277355a8c12926b18d1049aa9d7367a/README.md#L30"
+      "label": "repos labelled by hand for the evals",
+      "value": "40",
+      "source": "content/evals/latest.json"
     },
     {
-      "label": "Number of tiers determined by the Judge node",
-      "value": "4",
-      "source": "https://github.com/renzorico/portfolio-curator/blob/3fa855dd4277355a8c12926b18d1049aa9d7367a/README.md#L32"
+      "label": "of the analyst's claims rejected by the fact-checker",
+      "value": "19.2%",
+      "source": "content/evals/latest.json"
     }
   ],
   "drawing": {
@@ -29,18 +29,16 @@
   },
   "stack": [
     "python",
-    "shell",
-    "javascript",
     "langgraph",
     "ollama",
-    "github api",
-    "npm",
-    "uv"
+    "pydantic",
+    "arize-phoenix",
+    "launchd"
   ],
   "links": {
     "repo": "https://github.com/renzorico/portfolio-curator"
   },
   "status": "maintained",
   "updatedAt": "2026-12-01",
-  "source": "agent"
+  "source": "manual"
 }

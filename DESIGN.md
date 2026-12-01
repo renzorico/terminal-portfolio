@@ -243,8 +243,11 @@ A-001 is about Renzo, in his own words. Behind the whole top of the cover sits o
 ### Real-data charts
 A featured entry with a `chart` (columns, bars or line; every chart names its source, like a metric) shows that chart instead of its schematic motif. Highlighted points are full pen and carry their value; the rest are pen at 38% on paper. The chart lays out at its real pixel width (ResizeObserver), so labels stay 13 to 15px on phones; bars move their labels above the bar when they would take over 42% of the width, and adjacent highlights on crowded columns join into one label ("31–32"). Pointer or arrow keys read any value in an ink tooltip. Marks grow in (columns from the baseline, bars from the left, the line draws itself) when a chart below the fold scrolls into view; charts already on screen, no-JS renders and reduced motion are simply drawn. Each chart also renders a visually hidden data table.
 
+### How this site updates itself (A-002)
+The proof sheet, right after the cover, drawn in the teal pen. It reads only what the curator agent commits: the newest `content/runs/*.json` and `content/evals/latest.json` (validated in `lib/curator.ts`; a broken file fails the build). It shows the agent graph as seven nodes (scout, analyst, judge, writer, fact-checker, publisher, then Renzo in a solid ink block), each with this run's model, time and calls, and a dot running along the top rules from node to node. Below: the run's decisions with a ten-dot score per repo, then the evals against 40 hand labels, including the weak numbers, with a confusion matrix drawn as one dot per repo. Before a first run it shows a one-line empty state.
+
 ### Drawing Index
-Moved to its own sheet, A-002, with the revision table in its side column.
+Moved to its own sheet, A-003, with the revision table in its side column.
 The cover sheet's table of contents. Columns: Sheet, Drawing, Discipline, Status, under a 2px ink head rule. Each row has a 1px ink rule, the sheet number in bold, and the title as a link to that sheet's anchor. Discipline and status are in graphite. Archive-tier entries are left out.
 
 ### Revision Mark (signature)
