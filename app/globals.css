@@ -1292,3 +1292,277 @@ html {
     text-align: left;
   }
 }
+
+/* ---------- How this site updates itself ---------- */
+
+.updates__lede {
+  max-width: 62ch;
+  margin-top: var(--space-5);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.45;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.updates__subtitle {
+  margin-top: var(--space-7);
+  font-size: 18px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 88;
+}
+
+.updates__note,
+.updates__loop {
+  max-width: 70ch;
+  margin-top: var(--space-3);
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* The agent graph: one column per node, a dot travelling along the top rule from node to node. */
+.pipeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.pipeline__node {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-top: 2px solid var(--pen);
+}
+
+.pipeline__node::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pen);
+}
+
+.pipeline__name {
+  font-size: 16px;
+  font-weight: 800;
+  font-variation-settings: "wdth" 88;
+}
+
+.pipeline__model,
+.pipeline__stats {
+  color: var(--pen);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pipeline__role {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.pipeline__node--loop {
+  border-top-style: double;
+  border-top-width: 4px;
+}
+
+.pipeline__node--human {
+  padding-left: var(--space-3);
+  border-top-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pipeline__node--human::before {
+  background: var(--ink);
+}
+
+.pipeline__node--human .pipeline__model,
+.pipeline__node--human .pipeline__role {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pipeline__node::before {
+    animation: pipeline-flow 7s linear infinite;
+  }
+
+  .pipeline__node:nth-child(2)::before { animation-delay: 1s; }
+  .pipeline__node:nth-child(3)::before { animation-delay: 2s; }
+  .pipeline__node:nth-child(4)::before { animation-delay: 3s; }
+  .pipeline__node:nth-child(5)::before { animation-delay: 4s; }
+  .pipeline__node:nth-child(6)::before { animation-delay: 5s; }
+  .pipeline__node:nth-child(7)::before { animation-delay: 6s; }
+}
+
+/* Each node's dot crosses its rule during its seventh of the cycle, so one dot seems to run the whole graph. */
+@keyframes pipeline-flow {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  14% {
+    left: calc(100% - 8px);
+    opacity: 1;
+  }
+  15%,
+  100% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+.decisions,
+.tier-scores {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.decisions caption,
+.confusion caption {
+  text-align: left;
+  padding-bottom: var(--space-2);
+}
+
+.decisions th,
+.decisions td,
+.tier-scores th,
+.tier-scores td {
+  padding: 7px var(--space-3) 7px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.decisions thead th {
+  border-bottom: 2px solid var(--ink);
+}
+
+.decisions__repo {
+  font-weight: 700;
+}
+
+.decisions__new {
+  color: var(--pen);
+  font-weight: 700;
+}
+
+.decisions__reason {
+  color: var(--ink-soft);
+}
+
+.score {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.score__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--pen) 45%, transparent);
+}
+
+.score__dot--on {
+  border-color: var(--pen);
+  background: var(--pen);
+}
+
+.evals__numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.evals__numbers div {
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--ink);
+}
+
+.evals__numbers dt {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.evals__numbers dd {
+  margin-top: 2px;
+  color: var(--pen);
+  font-size: clamp(34px, 3.6vw, 48px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 85;
+  line-height: 1;
+}
+
+.confusion {
+  margin-top: var(--space-6);
+  border-collapse: collapse;
+}
+
+.confusion th {
+  padding: 4px var(--space-3) 4px 0;
+  text-align: left;
+}
+
+.confusion__cell {
+  width: 96px;
+  height: 64px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  vertical-align: top;
+}
+
+.confusion__cell--hit {
+  background: color-mix(in srgb, var(--pen) 12%, transparent);
+}
+
+.confusion__dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px 3px 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.confusion__cell--hit .confusion__dot {
+  background: var(--pen);
+}
+
+.tier-scores {
+  max-width: 420px;
+}
+
+/* Seven nodes need about 1,100px of field to stay readable; below that the graph wraps to rows of four. */
+@media (max-width: 1600px) {
+  .pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--space-5);
+  }
+}
+
+@media (max-width: 640px) {
+  .pipeline,
+  .evals__numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .decisions__reason {
+    display: none;
+  }
+
+  .confusion__cell {
+    width: 64px;
+    height: 56px;
+  }
+}

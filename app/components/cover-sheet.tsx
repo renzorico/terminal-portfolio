@@ -61,8 +61,10 @@ export default function CoverSheet() {
             <TitleCell label="Based in">
               <TitleValue>{PROFILE.location}. Open to remote in Europe.</TitleValue>
             </TitleCell>
-            <TitleCell label="Drawn by">
-              <TitleValue>{PROFILE.name}</TitleValue>
+            <TitleCell label="Updated by">
+              <TitleValue>
+                AI agents on my laptop, every Monday. <a href="#updates">See how</a>
+              </TitleValue>
             </TitleCell>
             <SheetNumberCell number={COVER_SHEET_NUMBER} />
           </TitleBlock>
