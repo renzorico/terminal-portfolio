@@ -16,6 +16,9 @@ const EVALS_FILE = path.join(process.cwd(), "content", "evals", "latest.json");
 
 export const CURATOR_REPO = "https://github.com/renzorico/portfolio-curator";
 
+/** Ratios are 0-1, or null when undefined (a tier nobody predicted, an empty label set). */
+const RatioSchema = z.number().nullable();
+
 const NodeSchema = z.object({
   node: z.string(),
   model: z.string().nullable(),
@@ -43,13 +46,14 @@ const RunSchema = z.object({
   nodes: z.array(NodeSchema),
   totals: z.object({ promptTokens: z.number(), completionTokens: z.number(), modelCalls: z.number() }),
   entriesWritten: z.array(z.string()),
-  build: z.object({ ok: z.boolean() }),
+  // Null while the curator's own build check has not run yet.
+  build: z.object({ ok: z.boolean() }).nullable(),
   errors: z.number(),
 });
 
 const TierScoreSchema = z.object({
-  precision: z.number(),
-  recall: z.number(),
+  precision: RatioSchema,
+  recall: RatioSchema,
   support: z.number(),
   predicted: z.number(),
 });
@@ -60,18 +64,18 @@ const EvalSchema = z.object({
   labelSet: z.object({ labelled: z.number(), scored: z.number() }),
   models: z.record(z.string(), z.string()),
   tiers: z.object({
-    accuracy: z.number(),
-    withinOneTier: z.number(),
+    accuracy: RatioSchema,
+    withinOneTier: RatioSchema,
     perTier: z.record(z.string(), TierScoreSchema),
     confusion: z.object({ labels: z.array(z.string()), matrix: z.array(z.array(z.number())) }),
   }),
   claims: z.object({
     analystItems: z.number(),
     analystRejected: z.number(),
-    unsupportedClaimRate: z.number(),
+    unsupportedClaimRate: RatioSchema,
     rejectedByReason: z.record(z.string(), z.number()),
   }),
-  timing: z.object({ reposRun: z.number(), secondsPerRepo: z.number() }),
+  timing: z.object({ reposRun: z.number(), secondsPerRepo: z.number().nullable() }),
 });
 
 export type CuratorRun = z.infer<typeof RunSchema>;
