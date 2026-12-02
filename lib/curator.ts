@@ -16,6 +16,7 @@ const EVALS_FILE = path.join(process.cwd(), "content", "evals", "latest.json");
 
 export const CURATOR_REPO = "https://github.com/renzorico/portfolio-curator";
 
+
 /** Ratios are 0-1, or null when undefined (a tier nobody predicted, an empty label set). */
 const RatioSchema = z.number().nullable();
 
@@ -28,12 +29,20 @@ const NodeSchema = z.object({
   completionTokens: z.number(),
 });
 
+const CriterionSchema = z.object({
+  score: z.number(),
+  max: z.number(),
+  by: z.string(),
+  reason: z.string(),
+});
+
 const DecisionSchema = z.object({
   repo: z.string(),
   tier: z.string(),
   action: z.string(),
   total: z.number(),
   reason: z.string(),
+  scores: z.record(z.string(), CriterionSchema),
 });
 
 const RunSchema = z.object({
@@ -76,10 +85,12 @@ const EvalSchema = z.object({
     rejectedByReason: z.record(z.string(), z.number()),
   }),
   timing: z.object({ reposRun: z.number(), secondsPerRepo: z.number().nullable() }),
+  rows: z.array(z.object({ repo: z.string(), expected: z.string(), predicted: z.string() })),
 });
 
 export type CuratorRun = z.infer<typeof RunSchema>;
 export type CuratorEval = z.infer<typeof EvalSchema>;
+export type CuratorDecision = z.infer<typeof DecisionSchema>;
 
 function readJson<T>(file: string, schema: z.ZodType<T>): T {
   const parsed = schema.safeParse(JSON.parse(fs.readFileSync(file, "utf8")));
@@ -89,14 +100,19 @@ function readJson<T>(file: string, schema: z.ZodType<T>): T {
   return parsed.data;
 }
 
-/** All run logs, newest first. Empty before the first run. */
+/**
+ * The newest run log, as a one-item list (empty before the first run). Only
+ * the newest file is validated, so an old log in an earlier format can't
+ * break a build.
+ */
 export function getRuns(): CuratorRun[] {
   if (!fs.existsSync(RUNS_DIR)) return [];
-  return fs
+  const newest = fs
     .readdirSync(RUNS_DIR)
     .filter((file) => file.endsWith(".json"))
-    .map((file) => readJson(path.join(RUNS_DIR, file), RunSchema))
-    .sort((first, second) => second.runDate.localeCompare(first.runDate));
+    .sort()
+    .at(-1);
+  return newest ? [readJson(path.join(RUNS_DIR, newest), RunSchema)] : [];
 }
 
 /** The latest evaluation, or null before the first one. */

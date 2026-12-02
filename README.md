@@ -41,12 +41,24 @@ Projects updated in the last 14 days get a red revision cloud; the newest entry 
 - `PRODUCT.md`: audience, positioning and product constraints
 - `DESIGN.md`: the visual system
 
-## Cover hero data
+## Project screenshots and sheet colours
 
-The dots on the cover are real records from the project repos. Rebuild them after a project's data changes (needs the GitHub CLI, logged in, because one source repo is private):
+Each featured sheet shows its live site and takes its colours from it. Re-capture after a project's site changes (needs Google Chrome, ImageMagick and cwebp):
+
+```bash
+python3 scripts/capture_shots.py              # every project with a live link
+python3 scripts/capture_shots.py 31-nits      # only some
+```
+
+It writes `public/shots/<slug>.webp` and the derived ground, ink and accent to `content/shots.json`. Hand-tuned values survive a re-capture: `focus` (the crop) always, and any key listed in `keep`.
+
+## About-sheet drawing
+
+The BIM-to-data dots on the About sheet are built by:
 
 ```bash
 python3 scripts/build_hero_scenes.py
 ```
 
-It writes one binary per scene plus `manifest.json` to `public/hero/`.
+It writes `public/hero/bim.bin`, `schedule.bin` and `manifest.json`.
+

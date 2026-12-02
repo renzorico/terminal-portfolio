@@ -22,8 +22,8 @@ export function TitleValue({ children }: { children: ReactNode }) {
   return <span className="title-block__value">{children}</span>;
 }
 
-export function TitlePair({ children }: { children: ReactNode }) {
-  return <div className="title-block__pair">{children}</div>;
+export function TitlePair({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={`title-block__pair${className ? ` ${className}` : ""}`}>{children}</div>;
 }
 
 export function TitleBlock({ children, label }: { children: ReactNode; label: string }) {

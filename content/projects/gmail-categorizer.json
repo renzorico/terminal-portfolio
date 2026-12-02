@@ -6,11 +6,16 @@
   "order": 4,
   "summary": "A local AI agent that sorts my Gmail into my own categories, with a model running on my laptop.",
   "role": "Agent design, Gmail API integration, local LLM",
-  "problem": "An inbox nobody has time to sort, and email is the last thing I want to send to a cloud model.",
-  "data": "My own Gmail inbox, through the Gmail API",
-  "approach": "Pulls messages through the Gmail API and asks qwen2.5 14B on Ollama to classify each one into categories I define.",
-  "challenge": "Everything stays on the machine: OAuth to Google, but no email text ever leaves the laptop.",
-  "result": "A working local agent: free to run, private by design.",
+  "story": [
+    {
+      "heading": "An inbox, sorted locally",
+      "text": "Pulls my email through the Gmail API and asks qwen2.5 14B on Ollama to sort each message into categories I define."
+    },
+    {
+      "heading": "Nothing leaves the laptop",
+      "text": "OAuth to Google, but no email text ever goes to a cloud model. Free to run, private by design."
+    }
+  ],
   "metrics": [],
   "stack": [
     "python",

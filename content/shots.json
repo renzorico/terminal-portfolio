@@ -1,0 +1,65 @@
+{
+  "31-nits": {
+    "ground": "#f6f4ef",
+    "ink": "#141414",
+    "accent": "#8f5800",
+    "keep": [
+      "accent"
+    ],
+    "focus": "50% 75%"
+  },
+  "compara-29n": {
+    "ground": "#141311",
+    "ink": "#fafaf8",
+    "accent": "#fafaf8",
+    "focus": "72% 40%",
+    "zoom": 1.4
+  },
+  "how-far-is-too-far": {
+    "ground": "#0f0f0e",
+    "ink": "#fafaf8",
+    "accent": "#bd4934",
+    "focus": "78% 22%",
+    "zoom": 1.45
+  },
+  "matcha-index": {
+    "ground": "#fcfcfb",
+    "ink": "#141414",
+    "accent": "#01a859",
+    "focus": "96% 8%",
+    "zoom": 1.7
+  },
+  "no-botes-tu-voto": {
+    "ground": "#002f86",
+    "ink": "#fafaf8",
+    "accent": "#c9aa1a",
+    "focus": "50% 35%",
+    "zoom": 1.0
+  },
+  "spotify-story": {
+    "ground": "#09090b",
+    "ink": "#fafaf8",
+    "accent": "#b48cff",
+    "focus": "50% 70%",
+    "keep": [
+      "accent"
+    ]
+  },
+  "un-speeches": {
+    "ground": "#fefefe",
+    "ink": "#141414",
+    "accent": "#141414",
+    "focus": "60% 25%",
+    "zoom": 1.15
+  },
+  "vim-game": {
+    "ground": "#52764d",
+    "ink": "#fafaf8",
+    "accent": "#f2b35b",
+    "keep": [
+      "accent"
+    ],
+    "focus": "72% 45%",
+    "zoom": 1.45
+  }
+}

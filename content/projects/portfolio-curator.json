@@ -6,26 +6,25 @@
   "order": 6,
   "summary": "Local AI agents that review my GitHub every week and propose updates to this site as a pull request.",
   "role": "Design, agent graph, evals",
-  "problem": "Keeping a portfolio current by hand never happens. I wanted the site to update itself, with me only reviewing.",
-  "data": "My GitHub repos through the GitHub API · 40 repos I labelled by hand for the evals",
-  "approach": "A LangGraph pipeline on local Ollama models: scout, analyst, judge, writer, fact-checker, publisher. Every claim has to quote its source line.",
-  "challenge": "Models invent things. The fact-checker threw out 19.2% of the analyst's claims in the evals, and failing drafts are dropped.",
-  "result": "It runs every Monday and opens a pull request I merge. The sheet near the top of this page shows its latest run and evals.",
+  "story": [
+    {
+      "heading": "This site, on autopilot",
+      "text": "Local AI agents review my GitHub every Monday and propose updates to this site as a pull request. I review and merge."
+    },
+    {
+      "heading": "Checked, not trusted",
+      "text": "Every claim has to quote its source line, and drafts that fail the fact-checker are dropped. The site shows how often the agents agree with my own labels."
+    }
+  ],
   "metrics": [
     {
       "label": "repos labelled by hand for the evals",
       "value": "40",
       "source": "content/evals/latest.json"
-    },
-    {
-      "label": "of the analyst's claims rejected by the fact-checker",
-      "value": "19.2%",
-      "source": "content/evals/latest.json"
     }
   ],
   "drawing": {
-    "pen": "teal",
-    "motif": "commit-graph"
+    "pen": "teal"
   },
   "stack": [
     "python",

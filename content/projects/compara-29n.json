@@ -6,11 +6,16 @@
   "order": 2,
   "summary": "Compare 13 parties' sourced positions, topic by topic, for Spain's 29 November 2026 election.",
   "role": "Data curation, sourcing, static site",
-  "problem": "I wanted to vote responsibly without reading every newspaper (most of them pretty biased).",
-  "data": "Party programmes and statements, each with URL, date and quote · Congreso votes from open data · BOE lists",
-  "approach": "30 neutral statements, 11 topics, your own weights. Random order, no ranking by default, every position sourced or marked unclear.",
-  "challenge": "Staying neutral: the same sourcing rule for all 13 parties, a neutrality audit, and a public list of what couldn't be sourced.",
-  "result": "Live, client-side, no cookies, no stored answers, tested on every deploy.",
+  "story": [
+    {
+      "heading": "Why I built it",
+      "text": "I wanted to vote responsibly in Spain's 29 November election without reading every newspaper (most of them pretty biased)."
+    },
+    {
+      "heading": "How it stays neutral",
+      "text": "30 neutral statements across 11 topics, random order, no ranking by default. Every position has a URL, a date and a quote, or says there's none."
+    }
+  ],
   "metrics": [
     {
       "label": "parties compared",

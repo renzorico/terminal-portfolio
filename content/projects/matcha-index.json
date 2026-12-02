@@ -6,11 +6,25 @@
   "order": 5,
   "summary": "Does the share of matcha, specialty coffee and pilates in a neighbourhood track who lives there? Eight cities.",
   "role": "Data collection, place classification, statistical analysis, data story",
-  "problem": "Gentrification is usually read from the shopfronts and almost never tested against who actually lives there.",
-  "data": "Overture Maps places · census and register data per city · Inside Airbnb · eight cities, Barcelona to Medellín",
-  "approach": "Matcha Index = trend places / (trend + traditional) per neighbourhood, with a classifier that knows tasca, Kneipe, Späti. Partial Spearman, controlling for distance to the centre.",
-  "challenge": "Every city publishes different units and demographics. Where there's no foreign-resident data, a labelled proxy; Medellín stays descriptive.",
-  "result": "In Barcelona the index tracks the Global North expat share (ρ 0.76, 56 barris). In Paris, foreign residents show no link.",
+  "story": [
+    {
+      "heading": "The shopfront test",
+      "text": "Gentrification gets read from the shopfronts: matcha, specialty coffee, pilates. I tested that against who actually lives in each neighbourhood."
+    },
+    {
+      "heading": "Eight cities, one index",
+      "text": "Trend places over all classified places, with a classifier that knows tasca, Kneipe and Späti. Partial Spearman, controlling for distance to the centre."
+    },
+    {
+      "heading": "Where it breaks",
+      "text": "In Paris, foreign residents show no link. Where a city publishes no resident data, the analysis uses a labelled proxy or stays descriptive."
+    }
+  ],
+  "headline": {
+    "value": "ρ 0.76",
+    "label": "Barcelona: trend places track the share of Global North expats, across 56 barris",
+    "source": "gentrification-analysis story data"
+  },
   "metrics": [
     {
       "label": "cities compared",
@@ -18,22 +32,19 @@
       "source": "gentrification-analysis README"
     },
     {
-      "label": "minimum classified places per neighbourhood",
-      "value": "30",
-      "source": "gentrification-analysis README, method"
+      "label": "places classified in Barcelona",
+      "value": "10,008",
+      "source": "gentrification-analysis story data"
     }
   ],
   "drawing": {
-    "pen": "olive",
-    "motif": "block-plan",
-    "scene": "matcha"
+    "pen": "olive"
   },
   "stack": [
     "python",
     "geospatial-data",
     "spearman-correlation",
-    "d3",
-    "data-storytelling"
+    "d3"
   ],
   "links": {
     "live": "https://matchaindex.vercel.app/",

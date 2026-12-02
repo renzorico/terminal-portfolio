@@ -1,65 +1,89 @@
 import type { CSSProperties } from "react";
 
-import { resolveDrawing } from "@/lib/drawing";
-import { formatDate, type Sheet } from "@/lib/sheets";
+import { penColor } from "@/lib/drawing";
+import { contrastRatio, getShot, usableAccent } from "@/lib/shots";
+import type { Sheet } from "@/lib/sheets";
 
-import Keynotes from "./keynotes";
-import DotField from "./dot-field";
 import ProjectFacts from "./project-facts";
-import RevisionMark, { RevisionNote } from "./revision-mark";
-import SheetDrawing from "./sheet-drawing";
+import Story from "./story";
 
 /**
- * A full sheet for one featured project. The sheet is drawn in the project's
- * pen (`--pen`), which colors its schematic detail, keynote figures,
- * measurements and sheet number. Frames, text and rules stay in ink.
+ * A full sheet for one featured project, one screen tall. Its colours come
+ * from the project itself: the ground and ink of its live site's screenshot,
+ * and the site's most vivid colour as the accent (the project's pen when the
+ * site has none that reads). The screenshot, when there is one, is the
+ * sheet's drawing; without one the headline number takes its place.
  */
+const PAPER = "#fbfbf9";
+const MIN_ACCENT_CONTRAST = 3;
+const MIN_TEXT_CONTRAST = 4.5;
+
 export default function ProjectSheet({ sheet }: { sheet: Sheet }) {
   const { project } = sheet;
   const headingId = `${project.slug}-title`;
-  const drawing = resolveDrawing(project);
-  const penStyle = { "--pen": drawing.color } as CSSProperties;
-  const title = (
-    <h2 className="project__title" id={headingId}>
-      {project.title}
-    </h2>
-  );
+  const shot = getShot(project.slug);
+  const pen = penColor(project);
+  const href = project.links.live ?? project.links.repo;
+  const accent = shot ? usableAccent(shot.theme, pen) : pen;
+  // The title block stays paper, so it keeps an accent that reads on paper.
+  const sideAccent = contrastRatio(accent, PAPER) >= MIN_ACCENT_CONTRAST ? accent : pen;
+  // Small text needs 4.5:1; when the accent can't reach it on the ground, small text uses the ink.
+  const ground = shot?.theme.ground ?? PAPER;
+  const textAccent = contrastRatio(accent, ground) >= MIN_TEXT_CONTRAST ? accent : (shot?.theme.ink ?? "#141414");
+  const style = {
+    "--pen": accent,
+    "--side-pen": sideAccent,
+    "--pen-text": textAccent,
+    ...(shot && {
+      "--ground": shot.theme.ground,
+      "--sheet-ink": shot.theme.ink,
+      "--focus": shot.theme.focus ?? "50% 0%",
+      "--zoom": shot.theme.zoom ?? 1,
+    }),
+  } as CSSProperties;
 
   return (
     <section
-      className="sheet sheet--pen"
+      className={`sheet sheet--pen project${shot ? " project--shot" : " project--poster"}`}
       id={project.slug}
       aria-labelledby={headingId}
-      style={penStyle}
+      style={style}
     >
       <div className="sheet__inner sheet__inner--auto">
-        <div className="sheet__field">
-          <div className="project__header">
-            {sheet.isRevised ? <RevisionMark>{title}</RevisionMark> : title}
-            {sheet.isRevised && <RevisionNote date={formatDate(project.updatedAt)} />}
+        <div className="sheet__field project__field">
+          <div className="project__visual">
+            {shot ? (
+              <a
+                className="screen"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} in a new tab`}
+              >
+                {/* Plain <img>: the capture is already a sized WebP; next/image would add a client wrapper for no gain. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="screen__image" src={shot.src} alt={`The ${project.title} site`} width={1440} height={900} loading="lazy" />
+              </a>
+            ) : (
+              <p className="poster">
+                <span className="poster__value">{project.headline?.value ?? project.title}</span>
+                {project.headline && <span className="poster__label">{project.headline.label}</span>}
+                {project.headline && <span className="poster__source">Source: {project.headline.source}</span>}
+              </p>
+            )}
           </div>
+
+          <header className="project__header">
+            <h2 className="project__title" id={headingId}>
+              {project.title}
+            </h2>
+            {sheet.recency && <p className="project__recency">{sheet.recency}</p>}
+          </header>
           <p className="project__summary">{project.summary}</p>
-          {project.drawing?.scene ? (
-            <div className="detail">
-              <DotField variant="sheet" sceneIds={[project.drawing.scene]} />
-            </div>
-          ) : (
-            <figure className="detail">
-              <SheetDrawing motif={drawing.motif} slug={project.slug} />
-              <figcaption className="detail__caption">
-                <span className="detail__tag" aria-hidden="true">
-                  <span>1</span>
-                  <span>{sheet.number}</span>
-                </span>
-                <span className="detail__title">{drawing.title}</span>
-                <span className="detail__scale">Schematic, not to scale</span>
-              </figcaption>
-            </figure>
-          )}
-          <Keynotes project={project} />
+          <Story project={project} />
         </div>
         <aside className="sheet__side" aria-label={`${project.title}: details`}>
-          <ProjectFacts sheet={sheet} />
+          <ProjectFacts sheet={sheet} showHeadline={Boolean(shot)} />
         </aside>
       </div>
     </section>

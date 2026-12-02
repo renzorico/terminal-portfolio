@@ -6,16 +6,24 @@
   "order": 9,
   "summary": "A scroll story of five years of my own Spotify listening, built locally so no raw data leaves my laptop.",
   "role": "Data pipeline, analysis, scroll story",
-  "problem": "Spotify Wrapped shows one year at a time and hides the method. Five years could show longer patterns.",
-  "data": "My extended streaming history, 2021 to 2026, requested from Spotify",
-  "approach": "DuckDB on my laptop. Only aggregates go into the published site; the raw history is never committed.",
-  "challenge": "Telling a personal data story in public without publishing the personal data.",
-  "result": "A live scroll story: 2,442 hours, 2,861 artists, 47,194 plays.",
+  "story": [
+    {
+      "heading": "Wrapped, but five years",
+      "text": "Spotify shows one year at a time and hides the method. My full history shows longer patterns: 2,861 artists, 47,194 plays."
+    },
+    {
+      "heading": "Personal, not published",
+      "text": "The analysis runs on DuckDB on my laptop. Only aggregates reach the public story; the raw history is never committed."
+    }
+  ],
+  "headline": {
+    "value": "2,442",
+    "label": "hours of my own listening, May 2021 to November 2026",
+    "source": "Five years listening site data"
+  },
   "metrics": [],
   "drawing": {
-    "pen": "violet",
-    "motif": "timeline",
-    "scene": "listening"
+    "pen": "violet"
   },
   "stack": [
     "python",

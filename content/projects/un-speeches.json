@@ -6,21 +6,24 @@
   "order": 7,
   "summary": "8,000+ UN General Debate speeches, classified by topic, in an app you can explore.",
   "role": "Corpus pipeline, NLP, Streamlit dashboard",
-  "problem": "Decades of geopolitics are sitting in UN speeches, but nobody reads 8,000 of them.",
-  "data": "8,000+ UN General Debate speeches with country and year",
-  "approach": "Text preprocessing and topic classification over the full corpus, served in a Streamlit app on top of BigQuery.",
-  "challenge": "Diplomatic language is formal and repetitive, so off-the-shelf text analysis stays shallow until the preprocessing fits the corpus.",
-  "result": "A live Streamlit app to explore decades of diplomatic language.",
-  "metrics": [
+  "story": [
     {
-      "label": "speeches processed",
-      "value": "8,000+",
-      "source": "speeches-at-UN repo description"
+      "heading": "Decades nobody reads",
+      "text": "Geopolitics sits in UN General Debate speeches going back decades, but nobody reads 8,000 of them."
+    },
+    {
+      "heading": "Topics at scale",
+      "text": "Text preprocessing and topic classification over the full corpus, served from BigQuery in a Streamlit app you can explore."
     }
   ],
+  "headline": {
+    "value": "8,000+",
+    "label": "UN General Debate speeches, classified by topic",
+    "source": "speeches-at-UN repo description"
+  },
+  "metrics": [],
   "drawing": {
-    "pen": "blue",
-    "motif": "corpus"
+    "pen": "blue"
   },
   "stack": [
     "python",

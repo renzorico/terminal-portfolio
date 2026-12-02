@@ -4,24 +4,30 @@
   "tier": "featured",
   "category": "data-engineering",
   "order": 2,
-  "summary": "Colombian law as a git repo: every law a Markdown file, every reform a commit.",
-  "role": "ETL pipeline, schema design, open-source corpus",
-  "problem": "Colombia's laws are public but almost impossible to query, version or build on as data.",
-  "data": "SUIN-Juriscol (Ministry of Justice) · laws, decrees and legislative acts · 1864 to today",
-  "approach": "A pipeline fetches each law from SUIN-Juriscol and commits it as Markdown, so the whole legal corpus becomes a browsable repo.",
-  "challenge": "The source fights back: its SOAP search returns invalid XML and its TLS chain is broken, so the pipeline works around both.",
-  "result": "71,558 laws in git. The prototype became the Colombia module of Legalize, an open-source project doing this for many countries.",
-  "metrics": [
+  "summary": "I proposed and built the Colombia module of Legalize, an open-source project that turns each country's laws into git.",
+  "role": "Proposal, country fetcher, prototype corpus",
+  "story": [
     {
-      "label": "laws versioned in git",
-      "value": "71,558",
-      "source": "legalize-co README"
+      "heading": "Law you can diff",
+      "text": "Colombia's laws are public but hard to query or version. My prototype made each one a Markdown file and each reform a commit with its official date."
+    },
+    {
+      "heading": "From prototype to upstream",
+      "text": "I proposed Colombia to Legalize, then wrote the country fetcher (about 5,700 lines). The maintainers merged it, credited, in April 2026."
+    },
+    {
+      "heading": "Who built what",
+      "text": "The maintainers added the per-article reform history and the monthly re-crawl. The source site has been down since October 2026."
     }
   ],
+  "headline": {
+    "value": "71,558",
+    "label": "Colombian laws in my April 2026 prototype, every law a file and every reform a commit",
+    "source": "legalize-co README"
+  },
+  "metrics": [],
   "drawing": {
-    "pen": "indigo",
-    "motif": "commit-graph",
-    "scene": "laws"
+    "pen": "indigo"
   },
   "stack": [
     "python",
@@ -30,9 +36,10 @@
     "gcp"
   ],
   "links": {
+    "live": "https://legalize.dev/co",
     "repo": "https://github.com/renzorico/legalize-co"
   },
-  "status": "maintained",
+  "status": "archived",
   "updatedAt": "2026-11-30",
   "source": "manual"
 }

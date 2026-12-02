@@ -6,12 +6,13 @@ import type { Project, ProjectCategory } from "./project-schema";
  */
 
 /** Discipline codes, as on an architectural drawing index. */
-export const DISCIPLINES: Record<ProjectCategory, { code: string; label: string }> = {
-  "ai-systems": { code: "AI", label: "AI systems" },
-  ml: { code: "ML", label: "Machine learning" },
-  analysis: { code: "AN", label: "Analysis" },
-  "data-engineering": { code: "DE", label: "Data engineering" },
-  product: { code: "PR", label: "Product" },
+/** Discipline codes and colours. Each colour is one of the pens, so it reads on paper at 5:1 or more. */
+export const DISCIPLINES: Record<ProjectCategory, { code: string; label: string; color: string }> = {
+  "ai-systems": { code: "AI", label: "AI systems", color: "#0b6a75" },
+  ml: { code: "ML", label: "Machine learning", color: "#1b5fa6" },
+  analysis: { code: "AN", label: "Analysis", color: "#8f5800" },
+  "data-engineering": { code: "DE", label: "Data engineering", color: "#3a3fae" },
+  product: { code: "PR", label: "Product", color: "#a3216e" },
 };
 
 export const STATUS_LABELS: Record<Project["status"], string> = {
@@ -34,12 +35,15 @@ export interface Sheet {
   project: Project;
   /** Display number, e.g. "A-101". Reflects current order; anchors use the slug. */
   number: string;
-  isRevised: boolean;
+  /** "Worked on this week" and similar, or null when the entry is older than the revision window. */
+  recency: string | null;
 }
 
-export function isRecentlyRevised(updatedAt: string, today: Date): boolean {
+/** Plain words for a recent update: a visitor reads "worked on this week", not a revision date. */
+export function recencyLabel(updatedAt: string, today: Date): string | null {
   const ageDays = (today.getTime() - new Date(`${updatedAt}T00:00:00Z`).getTime()) / MS_PER_DAY;
-  return ageDays >= 0 && ageDays <= REVISION_WINDOW_DAYS;
+  if (ageDays < 0 || ageDays > REVISION_WINDOW_DAYS) return null;
+  return ageDays <= 7 ? "Worked on this week" : "Worked on last week";
 }
 
 /** Projects arrive sorted by tier then order (see lib/content.ts). */
@@ -50,7 +54,7 @@ export function toSheets(projects: Project[], today: Date): Sheet[] {
     return {
       project,
       number: `A-${SERIES_BY_TIER[project.tier] + countByTier[project.tier]}`,
-      isRevised: isRecentlyRevised(project.updatedAt, today),
+      recency: recencyLabel(project.updatedAt, today),
     };
   });
 }

@@ -6,11 +6,20 @@
   "order": 8,
   "summary": "A voter quiz for Colombia's 2026 presidential election: 25 questions against candidates' sourced positions.",
   "role": "Data curation, multi-agent LLM pipeline, Next.js frontend",
-  "problem": "Campaigns are long and vague. Voters need a simple way to compare candidates on concrete issues.",
-  "data": "Candidate positions from public sources, each with its source · 25 questions · 7 themes",
-  "approach": "A chain of LLM agents kept positions current: a collector searches, an extractor pulls positions, an aggregator scores confidence. Nothing published without human review.",
-  "challenge": "Positions are often vague or missing. The quiz had to stay useful without pretending every candidate had a clean answer.",
-  "result": "Live for the 2026 election, now archived with data frozen at 1 June 2026. The quiz still works as a demo.",
+  "story": [
+    {
+      "heading": "A quiz for a messy election",
+      "text": "Campaigns are long and vague. 25 questions compare you with the candidates for Colombia's 2026 presidential election, each answer sourced."
+    },
+    {
+      "heading": "Agents, with a human gate",
+      "text": "A collector searches, an extractor pulls positions per theme, an aggregator scores confidence. Nothing went live without my review."
+    },
+    {
+      "heading": "Archived, still working",
+      "text": "Data frozen on 1 June 2026, between the two rounds. The quiz still works as a demo."
+    }
+  ],
   "metrics": [
     {
       "label": "quiz questions",
@@ -19,8 +28,7 @@
     }
   ],
   "drawing": {
-    "pen": "magenta",
-    "motif": "ballot"
+    "pen": "magenta"
   },
   "stack": [
     "llms",

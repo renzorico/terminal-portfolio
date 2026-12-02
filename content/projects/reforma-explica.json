@@ -6,31 +6,34 @@
   "order": 6,
   "summary": "A local AI pipeline that explains what changed in a Colombian law, and why it matters, in plain Spanish.",
   "role": "Extraction, local LLM pipeline, evaluation, quality gate",
-  "problem": "Reforms are published as dense legal text, so people rarely see what actually changed.",
-  "data": "Reform history from legalize-co: each reform a git commit with its official date",
-  "approach": "Diffs each law article by article, asks a local model on Ollama for a structured explanation, and an LLM judge scores it. A quality gate fails the run if scores drop.",
-  "challenge": "Git's line diff is too noisy for legal text, so changes are isolated per article, and malformed output is retried, never published.",
-  "result": "255 reformed articles across 5 laws, 0 failures, each shown next to the official before and after text.",
-  "metrics": [
+  "story": [
     {
-      "label": "articles explained",
-      "value": "255",
-      "source": "reforma-explica README, full run"
+      "heading": "What actually changed?",
+      "text": "Reforms are published as dense legal text. This diffs each Colombian law article by article and explains each change in plain Spanish."
     },
+    {
+      "heading": "A local model, judged",
+      "text": "A local model on Ollama writes each explanation and an LLM judge scores it. A quality gate fails the run if scores drop."
+    },
+    {
+      "heading": "Always next to the source",
+      "text": "Every explanation sits beside the official before and after text, so anyone can check it."
+    }
+  ],
+  "headline": {
+    "value": "255",
+    "label": "reformed articles explained in plain Spanish, across 5 laws, 0 failures",
+    "source": "reforma-explica README, full run"
+  },
+  "metrics": [
     {
       "label": "laws covered",
       "value": "5",
       "source": "reforma-explica README, full run"
-    },
-    {
-      "label": "failed explanations",
-      "value": "0",
-      "source": "reforma-explica README, full run"
     }
   ],
   "drawing": {
-    "pen": "green",
-    "motif": "diff"
+    "pen": "green"
   },
   "stack": [
     "python",

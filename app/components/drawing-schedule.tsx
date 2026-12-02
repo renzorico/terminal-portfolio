@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 import type { ProjectCategory } from "@/lib/project-schema";
 import { DISCIPLINES, STATUS_LABELS, type Sheet } from "@/lib/sheets";
 
-import Keynotes from "./keynotes";
+import Story from "./story";
 import ProjectFacts from "./project-facts";
 
 const ALL = "all";
@@ -21,19 +21,30 @@ export default function DrawingSchedule({ sheets }: { sheets: Sheet[] }) {
   const visible =
     filter === ALL ? sheets : sheets.filter((sheet) => sheet.project.category === filter);
 
-  // Index links point at #slug; open that row so the link lands on content.
+  // Links point at #slug. Resolve the slug against the data (a filter may have
+  // removed the row from the page), clear the filter, then open and focus the row
+  // once it has rendered.
+  const [target, setTarget] = useState<string | null>(null);
   useEffect(() => {
-    const openFromHash = () => {
+    const fromHash = () => {
       const slug = decodeURIComponent(window.location.hash.slice(1));
-      const row = slug ? document.getElementById(slug)?.querySelector("details") : null;
-      if (!row) return;
+      if (!sheets.some((sheet) => sheet.project.slug === slug)) return;
       setFilter(ALL);
-      row.open = true;
+      setTarget(slug);
     };
-    openFromHash();
-    window.addEventListener("hashchange", openFromHash);
-    return () => window.removeEventListener("hashchange", openFromHash);
-  }, []);
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, [sheets]);
+
+  useEffect(() => {
+    if (!target) return;
+    const row = document.getElementById(target)?.querySelector("details");
+    if (!row) return;
+    row.open = true;
+    row.querySelector("summary")?.focus({ preventScroll: true });
+    row.scrollIntoView({ block: "start" });
+  }, [target, filter]);
 
   if (sheets.length === 0) return null;
 
@@ -42,10 +53,10 @@ export default function DrawingSchedule({ sheets }: { sheets: Sheet[] }) {
       <div className="sheet__inner sheet__inner--auto sheet__inner--single">
         <div className="sheet__field">
           <h2 className="section-title" id="schedule-title">
-            Schedule of drawings
+            More projects
           </h2>
           <p className="section-lede">
-            More projects. Open a row to read the full case.
+            Smaller or older work that&apos;s still worth a look. Open a row for the story and the link.
           </p>
 
           {categories.length > 1 && (
@@ -62,9 +73,10 @@ export default function DrawingSchedule({ sheets }: { sheets: Sheet[] }) {
                 <button
                   key={category}
                   type="button"
-                  className="filter"
+                  className="filter filter--discipline"
                   aria-pressed={filter === category}
                   onClick={() => setFilter(category)}
+                  style={{ "--discipline": DISCIPLINES[category].color } as CSSProperties}
                 >
                   {DISCIPLINES[category].label}
                   <span className="filter__count">
@@ -77,13 +89,17 @@ export default function DrawingSchedule({ sheets }: { sheets: Sheet[] }) {
 
           <ul className="drawing-list" aria-live="polite">
             {visible.map((sheet) => (
-              <li key={sheet.project.slug} id={sheet.project.slug}>
+              <li
+                key={sheet.project.slug}
+                id={sheet.project.slug}
+                style={{ "--discipline": DISCIPLINES[sheet.project.category].color } as CSSProperties}
+              >
                 <details className="drawing">
                   <summary className="drawing__summary">
                     <span className="drawing__number">{sheet.number}</span>
                     <span>
                       <span className="drawing__title">{sheet.project.title}</span>
-                      <span className="label drawing__discipline">
+                      <span className="drawing__discipline">
                         {DISCIPLINES[sheet.project.category].label}
                       </span>
                     </span>
@@ -94,7 +110,7 @@ export default function DrawingSchedule({ sheets }: { sheets: Sheet[] }) {
                     <span className="drawing__toggle" aria-hidden="true" />
                   </summary>
                   <div className="drawing__body">
-                    <Keynotes project={sheet.project} />
+                    <Story project={sheet.project} />
                     <div className="drawing__aside">
                       <ProjectFacts sheet={sheet} />
                     </div>
