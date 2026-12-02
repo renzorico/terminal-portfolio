@@ -6,17 +6,26 @@
   "order": 1,
   "summary": "Short-term rentals in Barcelona and four Spanish cities: what the data shows, and what it can't.",
   "role": "Data collection, statistical analysis, data story site",
-  "problem": "Barcelona's housing rules get argued about loudly, but almost nobody separates what listing data can show from what it can't.",
-  "data": "Four quarterly Airbnb snapshots (Dec 2025 to Sep 2026), five cities · Barcelona's tourist-flat register · official rents",
-  "approach": "Each housing rule as a lever: what it says, what the data shows, what it can't show. Listings labelled by the stay they ask, never by legality.",
-  "challenge": "A minimum stay is a setting, not a contract. Every gap between cities had to be tested before reading the law into it.",
-  "result": "41.7% of Barcelona listings ask for 31+ nights, vs 7.8% in Madrid. The data can't isolate the seasonal-rent limit, and the site says so.",
-  "metrics": [
+  "story": [
     {
-      "label": "Barcelona listings asking 31+ nights",
-      "value": "41.7%",
-      "source": "31-nits README, September 2026 snapshot"
+      "heading": "The line at 31 nights",
+      "text": "In Catalonia a tourist flat is a let of 31 days or fewer. Thousands of Barcelona listings ask for exactly 31 or 32 nights, right past that line."
     },
+    {
+      "heading": "Five cities, four snapshots",
+      "text": "Airbnb listings from Dec 2025 to Sep 2026 in Barcelona, Madrid, Valencia, Málaga and Sevilla, set against the official tourist-flat register and rents."
+    },
+    {
+      "heading": "What it can't show",
+      "text": "A minimum stay is a setting, not a contract. The data can't single out the effect of the seasonal-rent limit, and the site says so."
+    }
+  ],
+  "headline": {
+    "value": "41.7%",
+    "label": "of Barcelona listings with open dates ask for 31+ nights (Sep 2026), against 7.8% in Madrid",
+    "source": "31-nits README, September 2026 snapshot"
+  },
+  "metrics": [
     {
       "label": "Barcelona listings with open dates",
       "value": "11,737",
@@ -29,9 +38,7 @@
     }
   ],
   "drawing": {
-    "pen": "ochre",
-    "motif": "distribution",
-    "scene": "listings"
+    "pen": "ochre"
   },
   "stack": [
     "python",

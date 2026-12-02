@@ -6,11 +6,16 @@
   "order": 1,
   "summary": "An interactive atlas of London: density, transport, amenities and civic infrastructure in one map.",
   "role": "Data pipeline, geospatial normalization, map UI",
-  "problem": "London is lived in layers (transport, density, schools, hospitals) that are rarely explored together.",
-  "data": "Borough and ward geometry · MSOA density · Tube lines · bikes · POIs · schools · hospitals",
-  "approach": "A static web app that stacks civic and spatial layers into one editorial map, with switches for views, metrics and overlays.",
-  "challenge": "Not gathering the data but making it legible: consistent overlays that invite comparison instead of overwhelming.",
-  "result": "A live atlas that puts density, transport, amenities and civic infrastructure on one map.",
+  "story": [
+    {
+      "heading": "London in layers",
+      "text": "Density, transport, schools, hospitals and amenities, stacked in one map so you can compare them instead of opening ten tabs."
+    },
+    {
+      "heading": "Legible, not loaded",
+      "text": "The hard part wasn't the data, it was keeping a dozen overlays readable side by side."
+    }
+  ],
   "metrics": [],
   "stack": [
     "python",

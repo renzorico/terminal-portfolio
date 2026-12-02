@@ -6,17 +6,21 @@
   "order": 4,
   "summary": "How Democracies Die, country by country: a time-lapse map of ruling parties hostile to democratic rules, 1970–2025.",
   "role": "Data pipeline, validation, interactive map",
-  "problem": "Backsliding is usually told one country at a time. Expert surveys can show the whole world over decades, but they're spread across sources.",
-  "data": "V-Dem v16 · V-Party v2 · CShapes 2.0 · ParlGov cabinets · Party Facts · CHES and Global Party Survey",
-  "approach": "A Python pipeline joins parties, cabinets and borders year by year and validates the joins before the site reads them. Plus three country stories.",
-  "challenge": "Sources change definitions over time. Every proxy and gap is labelled instead of hidden.",
-  "result": "A live world map, 1970 to 2025, with documented gaps, provisional years marked, and a second reviewer for recent governments.",
-  "metrics": [
+  "story": [
     {
-      "label": "pipeline validation checks",
-      "value": "54",
-      "source": "how-far-is-too-far README"
+      "heading": "How Democracies Die, mapped",
+      "text": "Backsliding is usually told one country at a time. This shows the whole world over five decades, with Hungary, Venezuela and Poland up close."
     },
+    {
+      "heading": "Seven sources, joined",
+      "text": "V-Dem, V-Party, ParlGov cabinets, borders and expert surveys, joined year by year in Python and validated before the site reads them."
+    },
+    {
+      "heading": "Gaps on the record",
+      "text": "Every proxy and gap is labelled instead of hidden, and recent years are marked provisional."
+    }
+  ],
+  "metrics": [
     {
       "label": "V-Dem country-years available",
       "value": "9,528",
@@ -24,9 +28,7 @@
     }
   ],
   "drawing": {
-    "pen": "teal",
-    "motif": "dot-map",
-    "scene": "world"
+    "pen": "teal"
   },
   "stack": [
     "python",

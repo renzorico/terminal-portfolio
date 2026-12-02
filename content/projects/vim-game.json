@@ -6,31 +6,34 @@
   "order": 3,
   "summary": "A browser game that teaches Vim: the world is a text buffer, one command is one turn. Built by AI agents I orchestrate.",
   "role": "Design, orchestration of the agents, review, playtesting",
-  "problem": "Vim gets learned by memorising commands nobody remembers a week later. Here the only way to move is a real motion.",
-  "data": "161 golden cases from real Neovim, so every key behaves like Vim",
-  "approach": "Contracts first, then agents in parallel: Claude designs and reviews, Codex builds, qwen3:14b on Ollama writes bulk text. Tests, goldens and level replays gate every merge.",
-  "challenge": "Every gate was green and the game still wasn't fun. The checks measured correctness, not fun, so the real gate is me playing it.",
-  "result": "A playable alpha. 5 agents from 2 vendors, 0 file conflicts; contract review went 15 findings, then 5, then 1.",
+  "story": [
+    {
+      "heading": "You can only move with Vim",
+      "text": "The world is a text buffer and one command is one turn, so practising Vim is the only way to play."
+    },
+    {
+      "heading": "A team of agents, one designer",
+      "text": "Claude designs and reviews, Codex builds, a local qwen3 writes the bulk text. Each agent in its own worktree, with contracts frozen first."
+    },
+    {
+      "heading": "Green checks, not fun yet",
+      "text": "Every gate was green and the game still wasn't fun. Checks measure correctness, so the real gate is me playing it."
+    }
+  ],
+  "headline": {
+    "value": "5 agents",
+    "label": "from 2 vendors built it in parallel, with 0 file conflicts",
+    "source": "vim-practice docs/BITACORA.md"
+  },
   "metrics": [
     {
-      "label": "golden cases matching real Neovim",
-      "value": "161/161",
-      "source": "vim-practice docs/BITACORA.md"
-    },
-    {
-      "label": "agents in the first fan-out, 2 vendors, 0 file conflicts",
-      "value": "5",
-      "source": "vim-practice docs/BITACORA.md"
-    },
-    {
-      "label": "local-model level drafts used, of 6",
-      "value": "2",
+      "label": "playable levels in the alpha",
+      "value": "9",
       "source": "vim-practice docs/BITACORA.md"
     }
   ],
   "drawing": {
-    "pen": "green",
-    "motif": "buffer"
+    "pen": "green"
   },
   "stack": [
     "typescript",

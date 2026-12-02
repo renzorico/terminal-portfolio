@@ -6,11 +6,16 @@
   "order": 3,
   "summary": "Every Barcelona street tree with a planting date, dropping in as it was planted, 2007 to 2026, in 3D.",
   "role": "Data prep, 3D map, animation",
-  "problem": "For the #30DayMapChallenge (day 1, points): how did the city's street trees arrive, year by year?",
-  "data": "Open Data BCN street trees (145,397, of which 32,130 have a date) · Mapzen terrain · OpenStreetMap",
-  "approach": "A Python prep step builds the files once; the page is MapLibre and deck.gl, trees dropping in by planting date.",
-  "challenge": "Only 22% of trees have a planting date. Those are animated, the rest stay as faint context, and the page says so.",
-  "result": "A live 3D map you can play and filter by neighbourhood.",
+  "story": [
+    {
+      "heading": "Every tree, by year planted",
+      "text": "For the #30DayMapChallenge: Barcelona's street trees drop into a 3D map in the order they were planted, 2007 to 2026."
+    },
+    {
+      "heading": "Only 22% have a date",
+      "text": "32,130 of 145,397 trees have a planting date. Those are animated; the rest stay as faint context, and the map says so."
+    }
+  ],
   "metrics": [
     {
       "label": "street trees mapped",

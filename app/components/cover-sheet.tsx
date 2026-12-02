@@ -1,41 +1,71 @@
-import { PROFILE } from "@/lib/profile";
+import type { CSSProperties } from "react";
 
-import DotField from "./dot-field";
+import { PROFILE } from "@/lib/profile";
+import { DISCIPLINES, formatDate, type Sheet } from "@/lib/sheets";
+
 import { SheetNumberCell, TitleBlock, TitleCell, TitleValue } from "./title-block";
 
 export const COVER_SHEET_NUMBER = "A-001";
 
 /**
- * Cover sheet: who, in Renzo's words, next to the dot hero (real data from
- * the projects), then the path from architecture to data. Contact sits in
- * the title block.
+ * Cover sheet, one screen: the name set large, one line on who, and the
+ * featured work as a typographic index (number, title, discipline) that
+ * jumps to each sheet. Scheduled work closes the list in one line. Contact
+ * sits in the title block.
  */
-export default function CoverSheet() {
+export default function CoverSheet({
+  sheets,
+  lastRun,
+}: {
+  sheets: Sheet[];
+  /** Date and size of the curator's latest review, when there is one. */
+  lastRun: { date: string; repos: number } | null;
+}) {
+  const featured = sheets.filter((sheet) => sheet.project.tier === "featured");
+  const scheduled = sheets.filter((sheet) => sheet.project.tier === "standard");
+
   return (
     <section className="sheet cover" id="about" aria-labelledby="cover-name">
       <div className="sheet__inner">
-        <div className="sheet__field">
-          <DotField>
-            <h1 className="cover__name" id="cover-name">
-              {PROFILE.name}
-              <strong>{PROFILE.role}</strong>
-            </h1>
-            <div className="cover__intro">
-              {PROFILE.intro.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-          </DotField>
+        <div className="sheet__field cover__field">
+          <h1 className="cover__name" id="cover-name">
+            {PROFILE.name}
+          </h1>
+          <p className="cover__line">
+            <strong>{PROFILE.role}.</strong> {PROFILE.intro}
+          </p>
 
-          <ol className="career" aria-label="From architecture to data">
-            {PROFILE.path.map((stage) => (
-              <li key={stage.title} className="career__stage">
-                <span className="career__years">{stage.years}</span>
-                <span className="career__title">{stage.title}</span>
-                <span className="career__detail">{stage.detail}</span>
-              </li>
-            ))}
-          </ol>
+          <nav className="cover__index" id="index" aria-label="Featured projects">
+            <ol className="work" style={{ "--rows": Math.ceil(featured.length / 2) } as CSSProperties}>
+              {featured.map((sheet) => (
+                <li
+                  key={sheet.project.slug}
+                  className="work__row"
+                  style={{ "--discipline": DISCIPLINES[sheet.project.category].color } as CSSProperties}
+                >
+                  <a className="work__link" href={`#${sheet.project.slug}`}>
+                    <span className="work__number">{sheet.number}</span>
+                    <span className="work__title">{sheet.project.title}</span>
+                    {sheet.project.headline && (
+                      <span className="work__figure" title={sheet.project.headline.label}>
+                        {sheet.project.headline.value}
+                      </span>
+                    )}
+                    <span className="work__discipline">
+                      {DISCIPLINES[sheet.project.category].label}
+                      {sheet.recency && <span className="work__recent"> · {sheet.recency.toLowerCase()}</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            {scheduled.length > 0 && (
+              <p className="work__more">
+                <a href="#schedule">More projects</a>:{" "}
+                {scheduled.map((sheet) => sheet.project.title).join(", ")}
+              </p>
+            )}
+          </nav>
         </div>
 
         <aside className="sheet__side" aria-label="Contact">
@@ -51,7 +81,7 @@ export default function CoverSheet() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  LinkedIn / CV
+                  LinkedIn
                 </a>
               </div>
             </TitleCell>
@@ -61,11 +91,18 @@ export default function CoverSheet() {
             <TitleCell label="Based in">
               <TitleValue>{PROFILE.location}. Open to remote in Europe.</TitleValue>
             </TitleCell>
-            <TitleCell label="Updated by">
+            <TitleCell label="This site">
               <TitleValue>
-                AI agents on my laptop, every Monday. <a href="#updates">See how</a>
+                Updates itself. Every Monday, AI agents on my laptop review my GitHub and propose changes, and I
+                approve them. <a href="#updates">How it works</a>
               </TitleValue>
             </TitleCell>
+            {lastRun && (
+              <TitleCell label="Last review" className="title-block__stamp">
+                <span className="stamp__date">{formatDate(lastRun.date)}</span>
+                <span className="stamp__note">{lastRun.repos} repos read by the agents</span>
+              </TitleCell>
+            )}
             <SheetNumberCell number={COVER_SHEET_NUMBER} />
           </TitleBlock>
         </aside>

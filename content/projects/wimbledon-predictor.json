@@ -6,11 +6,16 @@
   "order": 5,
   "summary": "XGBoost and Monte Carlo for Wimbledon 2026, every prediction locked before the match and scored after.",
   "role": "Feature engineering, ML pipeline, Monte Carlo simulation, Streamlit dashboard",
-  "problem": "The only honest test of a tennis model is predicting live, match by match, before the result exists.",
-  "data": "74,848 ATP matches (2000–2026) · surface-weighted Elo · rolling serve and return stats · head-to-head",
-  "approach": "41 features, XGBoost with TimeSeriesSplit, and a daily snapshot that locks predictions before each match and scores them once results are in.",
-  "challenge": "Closing the loop: every prediction committed and dated before the match, so the live accuracy can't be cherry-picked.",
-  "result": "55% right across 53 resolved Wimbledon 2026 predictions, all on the record.",
+  "story": [
+    {
+      "heading": "Predict before it happens",
+      "text": "XGBoost on 74,848 ATP matches plus Monte Carlo, with every prediction locked before the match and scored after."
+    },
+    {
+      "heading": "No cherry-picking",
+      "text": "55% right across 53 resolved Wimbledon 2026 predictions, all dated and on the record."
+    }
+  ],
   "metrics": [
     {
       "label": "live accuracy",

@@ -3,8 +3,9 @@ import { DISCIPLINES, STATUS_LABELS, formatDate, type Sheet } from "@/lib/sheets
 import { SheetNumberCell, TitleBlock, TitleCell, TitlePair, TitleValue } from "./title-block";
 
 /** Measurements with their sources, as a schedule. Renders nothing without metrics. */
-function MeasurementSchedule({ sheet }: { sheet: Sheet }) {
-  const { metrics } = sheet.project;
+/** With a headline above it, the schedule keeps only its first measurement so the title block fits one screen. */
+function MeasurementSchedule({ sheet, compact }: { sheet: Sheet; compact: boolean }) {
+  const metrics = compact ? sheet.project.metrics.slice(0, 1) : sheet.project.metrics;
   if (metrics.length === 0) return null;
 
   return (
@@ -25,22 +26,19 @@ function MeasurementSchedule({ sheet }: { sheet: Sheet }) {
   );
 }
 
-/** Title block for one project: discipline, status, role, stack, links, measurements. */
-export default function ProjectFacts({ sheet }: { sheet: Sheet }) {
+/** Title block for one project: measurements, role, stack, discipline, status, and the way in, bottom right above the sheet number. */
+export default function ProjectFacts({ sheet, showHeadline = true }: { sheet: Sheet; showHeadline?: boolean }) {
   const { project } = sheet;
-  const { live, repo } = project.links;
-
   return (
     <TitleBlock label={`${project.title} details`}>
-      {/* One way in: the live tool when there is one, the code only for projects without a UI. */}
-      <TitleCell label="Open">
-        <span className="title-block__links">
-          <a href={live ?? repo} target="_blank" rel="noopener noreferrer">
-            {live ? "Open the live site" : "Read the code"}
-          </a>
-        </span>
-      </TitleCell>
-      <MeasurementSchedule sheet={sheet} />
+      {showHeadline && project.headline && (
+        <TitleCell label="Headline" className="title-block__headline">
+          <span className="headline__value">{project.headline.value}</span>
+          <span className="headline__label">{project.headline.label}</span>
+          <span className="schedule-table__source">Source: {project.headline.source}</span>
+        </TitleCell>
+      )}
+      <MeasurementSchedule sheet={sheet} compact={showHeadline && Boolean(project.headline)} />
       <TitleCell label="Role">
         <TitleValue>{project.role}</TitleValue>
       </TitleCell>
@@ -59,7 +57,7 @@ export default function ProjectFacts({ sheet }: { sheet: Sheet }) {
           <TitleValue>{STATUS_LABELS[project.status]}</TitleValue>
         </TitleCell>
       </TitlePair>
-      <TitlePair>
+      <TitlePair className="title-block__provenance">
         <TitleCell label="Updated">
           <TitleValue>{formatDate(project.updatedAt)}</TitleValue>
         </TitleCell>
@@ -67,6 +65,25 @@ export default function ProjectFacts({ sheet }: { sheet: Sheet }) {
           <TitleValue>{project.source === "agent" ? "Curator agent" : "R. Rico"}</TitleValue>
         </TitleCell>
       </TitlePair>
+      <TitleCell label="Open" className="title-block__open">
+        <span className="open-links">
+          {project.links.live && (
+            <a className="button button--solid open-link" href={project.links.live} target="_blank" rel="noopener noreferrer">
+              Visit the live site
+            </a>
+          )}
+          {project.links.repo && (
+            <a
+              className={`button ${project.links.live ? "button--line" : "button--solid"} open-link`}
+              href={project.links.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read the code
+            </a>
+          )}
+        </span>
+      </TitleCell>
       <SheetNumberCell number={sheet.number} />
     </TitleBlock>
   );

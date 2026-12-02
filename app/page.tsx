@@ -1,10 +1,9 @@
 import { getProjects } from "@/lib/content";
 import { getLatestEval, getRuns } from "@/lib/curator";
 import { PROFILE } from "@/lib/profile";
-import { formatDate, toSheets } from "@/lib/sheets";
+import { toSheets } from "@/lib/sheets";
 
 import CoverSheet from "./components/cover-sheet";
-import IndexSheet from "./components/index-sheet";
 import DrawingSchedule from "./components/drawing-schedule";
 import NotesSheet from "./components/notes-sheet";
 import ProjectSheet from "./components/project-sheet";
@@ -17,10 +16,10 @@ export default function Home() {
     ? new Date(`${process.env.PORTFOLIO_TODAY}T00:00:00Z`)
     : new Date();
   const sheets = toSheets(getProjects(), today);
+  const runs = getRuns();
   const featured = sheets.filter((sheet) => sheet.project.tier === "featured");
   const standard = sheets.filter((sheet) => sheet.project.tier === "standard");
   const archived = sheets.filter((sheet) => sheet.project.tier === "archive");
-  const issuedOn = formatDate(today.toISOString().slice(0, 10));
 
   return (
     <>
@@ -32,19 +31,19 @@ export default function Home() {
           {PROFILE.name}
         </a>
         <nav className="strip__nav" aria-label="Sections">
-          <a className="strip__section-link" href="#index">
-            Index
+          <a className="strip__section-link" href={`#${featured[0]?.project.slug ?? "about"}`}>
+            Work
           </a>
           <a className="strip__section-link" href="#updates">
             How it updates
           </a>
           {standard.length > 0 && (
-            <a className="strip__section-link" href="#schedule">
+            <a className="strip__section-link" href="#schedule" data-optional>
               More projects
             </a>
           )}
           <a className="strip__section-link" href="#notes">
-            Notes
+            About
           </a>
           <a className="button button--solid" href={`mailto:${PROFILE.email}`}>
             Email me
@@ -53,9 +52,11 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <CoverSheet />
-        <UpdatesSheet runs={getRuns()} evaluation={getLatestEval()} />
-        <IndexSheet sheets={sheets} issuedOn={issuedOn} />
+        <CoverSheet
+          sheets={sheets}
+          lastRun={runs[0] ? { date: runs[0].runDate, repos: runs[0].reposSeen.length } : null}
+        />
+        <UpdatesSheet runs={runs} evaluation={getLatestEval()} sheets={sheets} />
         {featured.map((sheet) => (
           <ProjectSheet key={sheet.project.slug} sheet={sheet} />
         ))}
@@ -63,11 +64,6 @@ export default function Home() {
         <NotesSheet archived={archived} />
       </main>
 
-      <footer className="footer">
-        <span>
-          {PROFILE.name} · {PROFILE.location}
-        </span>
-      </footer>
     </>
   );
 }
