@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "evaluatedAt": "2026-12-01T13:14:57+00:00",
+  "evaluatedAt": "2026-12-07T08:00:41+00:00",
   "labelSet": {
     "file": "evals/labels.csv",
     "labelled": 40,
@@ -14,6 +14,7 @@
     "writer": "qwen2.5:14b-instruct",
     "fact_checker": "qwen3:14b"
   },
+  "siteSchemaVersion": 2,
   "tiers": {
     "accuracy": 0.525,
     "withinOneTier": 0.85,
@@ -90,48 +91,48 @@
   },
   "claims": {
     "analystItems": 323,
-    "analystRejected": 66,
-    "unsupportedClaimRate": 0.204,
+    "analystRejected": 65,
+    "unsupportedClaimRate": 0.201,
     "rejectedByReason": {
-      "quote not in README": 19,
-      "quote does not support claim": 27,
+      "quote not in README": 20,
+      "quote does not support claim": 24,
       "number not in quote": 10,
-      "value not in quote": 10
+      "value not in quote": 11
     },
     "drafts": 21,
-    "draftFields": 147,
-    "draftFieldRejectionsAllPasses": 44,
-    "draftFieldRejectionsFinal": 8,
+    "draftFields": 162,
+    "draftFieldRejectionsAllPasses": 49,
+    "draftFieldRejectionsFinal": 7,
     "draftsPassingFactCheck": 15
   },
   "timing": {
-    "totalSeconds": 3202.2,
+    "totalSeconds": 2742.1,
     "reposRun": 37,
-    "secondsPerRepo": 86.5,
+    "secondsPerRepo": 74.1,
     "nodes": {
       "analyst": {
-        "seconds": 1574.0,
+        "seconds": 1412.4,
         "calls": 29,
-        "promptTokens": 65532,
-        "completionTokens": 25788
+        "promptTokens": 65434,
+        "completionTokens": 25572
       },
       "judge": {
-        "seconds": 306.2,
+        "seconds": 265.3,
         "calls": 29,
-        "promptTokens": 26496,
-        "completionTokens": 4325
+        "promptTokens": 26413,
+        "completionTokens": 4369
       },
       "writer": {
-        "seconds": 850.6,
+        "seconds": 617.1,
         "calls": 36,
-        "promptTokens": 55151,
-        "completionTokens": 12393
+        "promptTokens": 70743,
+        "completionTokens": 9465
       },
       "fact_checker": {
-        "seconds": 314.2,
+        "seconds": 263.3,
         "calls": 29,
-        "promptTokens": 20524,
-        "completionTokens": 4306
+        "promptTokens": 20239,
+        "completionTokens": 4293
       }
     }
   },
@@ -301,8 +302,8 @@
       "repo": "renzorico/portfolio-curator",
       "expected": "featured",
       "predicted": "standard",
-      "total": 8,
-      "reason": "total 8/10; featured needs shipped=2 and a sourced number"
+      "total": 6,
+      "reason": "total 6/10"
     },
     {
       "repo": "renzorico/portfolio-museum",
@@ -392,8 +393,8 @@
       "repo": "renzorico/trees-barcelona",
       "expected": "archive",
       "predicted": "standard",
-      "total": 9,
-      "reason": "total 9/10; featured needs shipped=2 and a sourced number"
+      "total": 8,
+      "reason": "total 8/10; featured needs shipped=2 and a sourced number"
     },
     {
       "repo": "renzorico/un_speeches_nlp",
