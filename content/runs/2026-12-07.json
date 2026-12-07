@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "runDate": "2026-12-07",
+  "startedAt": "2026-12-07T08:46:26+00:00",
+  "finishedAt": "2026-12-07T09:02:31+00:00",
+  "durationSeconds": 965.0,
+  "window": {
+    "from": "2026-11-30T08:46:26+00:00",
+    "to": "2026-12-07T08:46:26+00:00"
+  },
+  "reposSeen": [
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-12-04T00:07:34Z",
+      "commitsInWindow": 1,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/colombian-history-game",
+      "private": false,
+      "pushedAt": "2026-11-30T09:25:49Z",
+      "commitsInWindow": 0,
+      "excluded": null
+    },
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-12-06T15:17:57Z",
+      "commitsInWindow": 6,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "private": false,
+      "pushedAt": "2026-11-30T16:30:05Z",
+      "commitsInWindow": 2,
+      "excluded": null
+    },
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-11-30T16:41:15Z",
+      "commitsInWindow": 1,
+      "excluded": null
+    },
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-12-01T14:02:39Z",
+      "commitsInWindow": 2,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/legalize-co",
+      "private": false,
+      "pushedAt": "2026-11-30T15:36:20Z",
+      "commitsInWindow": 2,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "private": false,
+      "pushedAt": "2026-12-03T08:01:13Z",
+      "commitsInWindow": 13,
+      "excluded": null
+    },
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-12-06T23:30:08Z",
+      "commitsInWindow": 17,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/spanish-elections-2026",
+      "private": false,
+      "pushedAt": "2026-12-01T23:29:31Z",
+      "commitsInWindow": 1,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/speeches-at-UN",
+      "private": false,
+      "pushedAt": "2026-12-03T08:04:08Z",
+      "commitsInWindow": 0,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/spotify-story",
+      "private": false,
+      "pushedAt": "2026-12-02T10:07:53Z",
+      "commitsInWindow": 1,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/terminal-portfolio",
+      "private": false,
+      "pushedAt": "2026-12-02T13:51:49Z",
+      "commitsInWindow": 0,
+      "excluded": "excluded in config"
+    },
+    {
+      "repo": "renzorico/vim-practice",
+      "private": false,
+      "pushedAt": "2026-12-07T07:55:25Z",
+      "commitsInWindow": 67,
+      "excluded": null
+    }
+  ],
+  "decisions": [
+    {
+      "repo": "private repo",
+      "tier": "archive",
+      "action": "none",
+      "total": 5,
+      "scores": {
+        "real_data": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 5/10",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/colombian-history-game",
+      "tier": "skip",
+      "action": "none",
+      "total": 3,
+      "scores": {
+        "real_data": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": "The extracted facts do not mention the use of real data; the project focuses on a browser game with source-checked claims and AI reviews, but no real data collection or usage is indicated."
+        },
+        "shipped": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": "The extracted facts do not indicate that the project is shipped or usable end to end by others; it is described as a browser game, but there is no mention of a live app, published package, or open-source module."
+        },
+        "relevance": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": "The project involves data-related work (source-checked claims and AI reviews), but it is more adjacent to data tooling and application development rather than core data analysis or data science."
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": "0 metric(s) quoted verbatim in README"
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "last push 2026-11-30"
+        }
+      },
+      "reason": "total 3/10",
+      "slug": null
+    },
+    {
+      "repo": "private repo",
+      "tier": "featured",
+      "action": "none",
+      "total": 10,
+      "scores": {
+        "real_data": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 10/10",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "tier": "standard",
+      "action": "keep",
+      "total": 8,
+      "scores": {
+        "real_data": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project uses real-world data sources such as Open Data BCN, INEGI census, Inside Airbnb, and Overture Maps, which are official and open-government records."
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project produces a website hosted on Vercel, making it usable end to end by others."
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project involves core data analysis work, including correlation analysis and visualization of the relationship between trendy amenities and demographic data."
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": "0 metric(s) quoted verbatim in README"
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "last push 2026-11-30"
+        }
+      },
+      "reason": "total 8/10; featured needs shipped=2 and a sourced number",
+      "slug": null
+    },
+    {
+      "repo": "private repo",
+      "tier": "featured",
+      "action": "none",
+      "total": 8,
+      "scores": {
+        "real_data": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 8/10",
+      "slug": null
+    },
+    {
+      "repo": "private repo",
+      "tier": "featured",
+      "action": "none",
+      "total": 10,
+      "scores": {
+        "real_data": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 10/10",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/legalize-co",
+      "tier": "featured",
+      "action": "keep",
+      "total": 10,
+      "scores": {
+        "real_data": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The author collected real-world data from the SUIN-Juriscol website, which includes 71,558 laws from 1864 to the present."
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project became the Colombia module of the open-source Legalize project, which publishes legislation for many countries as git repositories."
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project involves core data analysis and data science work, including scraping, parsing, and versioning legislation as git commits."
+        },
+        "numbers_with_source": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "2 metric(s) quoted verbatim in README"
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "last push 2026-11-30"
+        }
+      },
+      "reason": "total 10/10",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "tier": "standard",
+      "action": "keep",
+      "total": 6,
+      "scores": {
+        "real_data": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": "The project does not mention the use of real data; it focuses on processing GitHub repositories and generating PRs based on evaluations."
+        },
+        "shipped": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": "The project is complete and runs locally as a multi-agent pipeline, but there is no indication that it is deployed as a live app, package, or open-source module adopted by another project."
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project involves core data analysis and data science work, including processing repositories, extracting claims, scoring criteria, and generating PRs."
+        },
+        "numbers_with_source": {
+          "score": 1,
+          "max": 2,
+          "by": "rule",
+          "reason": "1 metric(s) quoted verbatim in README"
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "last push 2026-12-03"
+        }
+      },
+      "reason": "total 6/10",
+      "slug": null
+    },
+    {
+      "repo": "private repo",
+      "tier": "skip",
+      "action": "none",
+      "total": 3,
+      "scores": {
+        "real_data": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 3/10",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/spanish-elections-2026",
+      "tier": "standard",
+      "action": "keep",
+      "total": 8,
+      "scores": {
+        "real_data": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The author used official open data for Congreso XV-legislature votes and party lists per province from the BOE, indicating real-world data collection and combination."
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project is usable end to end by others, as it has a live app or site (homepage: https://compara29n.vercel.app)."
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project involves core data analysis and data science work, as it includes calculating per-topic agreement and providing a tool for voters to compare political parties' positions."
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": "0 metric(s) quoted verbatim in README"
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "last push 2026-12-01"
+        }
+      },
+      "reason": "total 8/10; featured needs shipped=2 and a sourced number",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/speeches-at-UN",
+      "tier": "skip",
+      "action": "keep",
+      "total": 0,
+      "scores": {},
+      "reason": "no README to cite",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/spotify-story",
+      "tier": "skip",
+      "action": "none",
+      "total": 0,
+      "scores": {},
+      "reason": "no README to cite",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/terminal-portfolio",
+      "tier": "skip",
+      "action": "none",
+      "total": 0,
+      "scores": {},
+      "reason": "excluded: excluded in config",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/vim-practice",
+      "tier": "archive",
+      "action": "keep",
+      "total": 4,
+      "scores": {
+        "real_data": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": "The extracted facts do not mention the use of real data; the project is described as a browser game and does not involve data collection, scraping, or joining real-world sources."
+        },
+        "shipped": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": "The project can be played locally at http://localhost:5173 after running the development server, indicating it is complete but runs only locally."
+        },
+        "relevance": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": "The project is adjacent to data analysis or data science work, as it focuses on building a browser game and involves software development practices rather than core data analysis or data science tasks."
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": "0 metric(s) quoted verbatim in README"
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "last push 2026-12-07"
+        }
+      },
+      "reason": "total 4/10",
+      "slug": null
+    }
+  ],
+  "rejectedClaims": [
+    {
+      "repo": "renzorico/colombian-history-game",
+      "stage": "analyst",
+      "item": "c3",
+      "text": "The project uses orchestration scripts for managing the game's development.",
+      "reason": "quote not in README"
+    },
+    {
+      "repo": "renzorico/colombian-history-game",
+      "stage": "analyst",
+      "item": "c4",
+      "text": "The project uses versioned prompts and rubrics for reviews.",
+      "reason": "quote not in README"
+    },
+    {
+      "repo": "renzorico/colombian-history-game",
+      "stage": "analyst",
+      "item": "c5",
+      "text": "The project uses a local review script for auditing content.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/colombian-history-game",
+      "stage": "analyst",
+      "item": "c9",
+      "text": "The project provides a source-checked browser game on the history of Colombia.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "m6",
+      "text": "(private)",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c8",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c9",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c10",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c11",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c1",
+      "text": "(private)",
+      "reason": "quote not in README"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c3",
+      "text": "(private)",
+      "reason": "quote not in README"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c9",
+      "text": "(private)",
+      "reason": "quote not in README"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c4",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c5",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c8",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/legalize-co",
+      "stage": "analyst",
+      "item": "c4",
+      "text": "The project faced a source outage in October 2026, where the SUIN-Juriscol website became unavailable.",
+      "reason": "quote not in README"
+    },
+    {
+      "repo": "renzorico/legalize-co",
+      "stage": "analyst",
+      "item": "m6",
+      "text": "Number of laws in the upstream version that are valid: 71,900",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "renzorico/legalize-co",
+      "stage": "analyst",
+      "item": "c7",
+      "text": "The project uses a country fetcher to scrape laws from the SUIN-Juriscol website, including an HTML parser and tests.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/legalize-co",
+      "stage": "analyst",
+      "item": "c8",
+      "text": "The SUIN-Juriscol website was replaced with a new CMS in October 2026, which does not serve law text or metadata.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "stage": "analyst",
+      "item": "c8",
+      "text": "The Fact-checker node verifies that all claims and metrics are supported by the README.",
+      "reason": "quote not in README"
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "stage": "analyst",
+      "item": "m2",
+      "text": "Number of criteria scored by the Judge: 5",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "stage": "analyst",
+      "item": "m3",
+      "text": "Number of model families used for writing and checking: 2",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "stage": "analyst",
+      "item": "m4",
+      "text": "Number of model families used for writing and checking: 2",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "stage": "analyst",
+      "item": "m5",
+      "text": "Number of model families used for writing and checking: 2",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "stage": "analyst",
+      "item": "m6",
+      "text": "Number of model families used for writing and checking: 2",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "renzorico/portfolio-curator",
+      "stage": "analyst",
+      "item": "c2",
+      "text": "The system uses a multi-agent architecture with LangGraph and Ollama to process and evaluate repositories.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c1",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c2",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c3",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c6",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c9",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c11",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    }
+  ],
+  "nodes": [
+    {
+      "node": "scout",
+      "model": null,
+      "seconds": 63.2,
+      "modelSeconds": 0.0,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0
+    },
+    {
+      "node": "analyst",
+      "model": "qwen3:14b",
+      "seconds": 666.7,
+      "modelSeconds": 666.5,
+      "calls": 11,
+      "promptTokens": 31014,
+      "completionTokens": 12279
+    },
+    {
+      "node": "judge",
+      "model": "qwen3:14b",
+      "seconds": 110.2,
+      "modelSeconds": 110.1,
+      "calls": 11,
+      "promptTokens": 10909,
+      "completionTokens": 1822
+    },
+    {
+      "node": "writer",
+      "model": null,
+      "seconds": 0.0,
+      "modelSeconds": 0.0,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0
+    },
+    {
+      "node": "fact_checker",
+      "model": "qwen3:14b",
+      "seconds": 119.8,
+      "modelSeconds": 119.7,
+      "calls": 11,
+      "promptTokens": 9653,
+      "completionTokens": 1946
+    },
+    {
+      "node": "publisher",
+      "model": null,
+      "seconds": 4.8,
+      "modelSeconds": 0.0,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0
+    }
+  ],
+  "totals": {
+    "promptTokens": 51576,
+    "completionTokens": 16047,
+    "modelCalls": 33
+  },
+  "entriesWritten": [],
+  "build": {
+    "ok": true,
+    "seconds": 3.9
+  },
+  "errors": 0,
+  "siteSchemaVersion": 2
+}
