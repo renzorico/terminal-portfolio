@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "runDate": "2026-12-14",
+  "startedAt": "2026-12-14T09:04:09+00:00",
+  "finishedAt": "2026-12-14T09:19:45+00:00",
+  "durationSeconds": 936.0,
+  "window": {
+    "from": "2026-12-07T09:04:09+00:00",
+    "to": "2026-12-14T09:04:09+00:00"
+  },
+  "reposSeen": [
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-12-13T22:12:58Z",
+      "commitsInWindow": 6,
+      "excluded": null
+    },
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-12-13T21:00:57Z",
+      "commitsInWindow": 7,
+      "excluded": null
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "private": false,
+      "pushedAt": "2026-12-09T14:55:09Z",
+      "commitsInWindow": 1,
+      "excluded": null
+    },
+    {
+      "repo": "private repo",
+      "private": true,
+      "pushedAt": "2026-12-13T23:32:45Z",
+      "commitsInWindow": 13,
+      "excluded": null
+    }
+  ],
+  "decisions": [
+    {
+      "repo": "private repo",
+      "tier": "archive",
+      "action": "none",
+      "total": 5,
+      "scores": {
+        "real_data": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 5/10",
+      "slug": null
+    },
+    {
+      "repo": "private repo",
+      "tier": "featured",
+      "action": "none",
+      "total": 10,
+      "scores": {
+        "real_data": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 10/10",
+      "slug": null
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "tier": "featured",
+      "action": "keep",
+      "total": 10,
+      "scores": {
+        "real_data": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project uses real-world data sources such as Open Data BCN, INEGI census, Inside Airbnb, and Overture Maps."
+        },
+        "shipped": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project has a website that hosts the data story page and is deployed using Vercel, making it usable end to end by others."
+        },
+        "relevance": {
+          "score": 2,
+          "max": 2,
+          "by": "model",
+          "reason": "The project involves core data analysis work, including statistical analysis and visualization to explore the relationship between the Matcha Index and the share of foreign/wealthy residents."
+        },
+        "numbers_with_source": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "2 metric(s) quoted verbatim in README"
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": "last push 2026-12-09"
+        }
+      },
+      "reason": "total 10/10",
+      "slug": null
+    },
+    {
+      "repo": "private repo",
+      "tier": "skip",
+      "action": "none",
+      "total": 3,
+      "scores": {
+        "real_data": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "shipped": {
+          "score": 0,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "relevance": {
+          "score": 1,
+          "max": 2,
+          "by": "model",
+          "reason": ""
+        },
+        "numbers_with_source": {
+          "score": 0,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        },
+        "recency": {
+          "score": 2,
+          "max": 2,
+          "by": "rule",
+          "reason": ""
+        }
+      },
+      "reason": "total 3/10",
+      "slug": null
+    }
+  ],
+  "rejectedClaims": [
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "stage": "analyst",
+      "item": "m1",
+      "text": "Number of cities analyzed: 9",
+      "reason": "value not in quote"
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "stage": "analyst",
+      "item": "c4",
+      "text": "The project uses Spearman correlation to analyze the relationship between the Matcha Index and the share of foreign residents.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "stage": "analyst",
+      "item": "c7",
+      "text": "The project produces a data story page that visualizes the relationship between the Matcha Index and the share of foreign/wealthy residents.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "stage": "analyst",
+      "item": "c9",
+      "text": "The project uses data from sources such as Open Data BCN, INEGI census, Inside Airbnb, and Overture Maps.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "stage": "analyst",
+      "item": "c11",
+      "text": "The project uses a variety of data sources, including census data, Airbnb listings, and Overture Maps.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "renzorico/gentrification-analysis",
+      "stage": "analyst",
+      "item": "c12",
+      "text": "The project uses a combination of data processing, statistical analysis, and visualization to explore the relationship between the Matcha Index and the share of foreign/wealthy residents.",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c1",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c2",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c3",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c6",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c9",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    },
+    {
+      "repo": "private repo",
+      "stage": "analyst",
+      "item": "c11",
+      "text": "(private)",
+      "reason": "quote does not support claim"
+    }
+  ],
+  "nodes": [
+    {
+      "node": "scout",
+      "model": null,
+      "seconds": 28.1,
+      "modelSeconds": 0.0,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0
+    },
+    {
+      "node": "analyst",
+      "model": "qwen3:14b",
+      "seconds": 451.3,
+      "modelSeconds": 451.2,
+      "calls": 4,
+      "promptTokens": 12591,
+      "completionTokens": 4568
+    },
+    {
+      "node": "judge",
+      "model": "qwen3:14b",
+      "seconds": 71.8,
+      "modelSeconds": 71.8,
+      "calls": 4,
+      "promptTokens": 4063,
+      "completionTokens": 658
+    },
+    {
+      "node": "writer",
+      "model": null,
+      "seconds": 0.0,
+      "modelSeconds": 0.0,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0
+    },
+    {
+      "node": "fact_checker",
+      "model": "qwen3:14b",
+      "seconds": 80.3,
+      "modelSeconds": 80.2,
+      "calls": 4,
+      "promptTokens": 3717,
+      "completionTokens": 744
+    },
+    {
+      "node": "publisher",
+      "model": null,
+      "seconds": 4.9,
+      "modelSeconds": 0.0,
+      "calls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0
+    }
+  ],
+  "totals": {
+    "promptTokens": 20371,
+    "completionTokens": 5970,
+    "modelCalls": 12
+  },
+  "entriesWritten": [],
+  "build": {
+    "ok": true,
+    "seconds": 4.0
+  },
+  "errors": 0,
+  "siteSchemaVersion": 2
+}
